@@ -1,38 +1,28 @@
-# Lampstand Web Services: diseño de páginas web y SEO en Santo Domingo
+# Lampstand Web Services: diseño de páginas web, Google Maps y SEO en Santo Domingo
 
-> Lampstand Web Services (Lampstand) es el negocio de Alejandro, desarrollador web y especialista en SEO técnico en Santo Domingo, República Dominicana. Diseña páginas web rápidas para negocios locales, las deja listas para Google y configura la medición con Google Analytics 4, Tag Manager y Search Console. Trabaja de forma remota y también se reúne en persona en el Distrito Nacional.
+> Lampstand Web Services es el estudio independiente de Jorge Alejandro Cesar, desarrollador web y especialista en SEO técnico en Santo Domingo, República Dominicana. Diseña páginas web rápidas para negocios, optimiza perfiles de Google Maps y mejora el posicionamiento en Google y respuestas con inteligencia artificial para clientes en RD y proyectos remotos.
 
 ## Servicios
 
-- [Diseño de páginas web](https://jorgecesar7.github.io/paginas-web/): sitios hechos para celular, con botón de WhatsApp y listos para Google desde el primer día.
-- [Google Maps](https://jorgecesar7.github.io/google-maps/): creación y optimización del Perfil de Empresa de Google, con categorías, horario, fotos y código QR para pedir reseñas.
-- [SEO técnico](https://jorgecesar7.github.io/#servicios): velocidad, estructura, sitemap, robots.txt y datos estructurados JSON-LD que pasan las pruebas de Google sin errores.
-- [Medición](https://jorgecesar7.github.io/#servicios): Google Analytics 4, Google Tag Manager, Search Console y Microsoft Clarity.
+- [Diseño de páginas web](https://jorgecesar7.github.io/paginas-web/): sitios adaptados al celular, rápidos y con contacto directo por WhatsApp.
+- [Google Maps](https://jorgecesar7.github.io/google-maps/): configuración inicial y gestión mensual del Perfil de Negocio de Google (Google Business Profile).
+- [SEO y Google](https://jorgecesar7.github.io/seo-tecnico/): auditoría técnica, estructura para Google y respuestas con IA, y medición con GA4, Search Console y Clarity.
 
-## Cómo trabaja
+## Portafolio y casos
 
-- [Proceso](https://jorgecesar7.github.io/#proceso): revisión gratis del negocio por WhatsApp en 24 horas, propuesta con precio cerrado y entrega con medición.
+- [Trabajos y casos verificados](https://jorgecesar7.github.io/trabajos/): Sun Star Investments SRL (web y SEO), Local 101 Bakery (Google Maps), demostración editorial para Barbería La Navaja y Lampstand Web Services.
 
 ## Guías
 
-- [Cómo poner mi negocio en Google Maps desde el celular](https://jorgecesar7.github.io/como-poner-mi-negocio-en-google-maps/): requisitos, los 8 pasos en el celular, cómo reclamar un perfil, los 5 métodos de verificación de Google (incluido el video), negocios sin local, costo y errores que causan suspensión, con la ayuda oficial de Google como fuente.
-
-## Páginas por tipo de negocio
-
-- [Página web para barberías](https://jorgecesar7.github.io/pagina-web-para-barberias/): servicios y precios, galería de cortes, reservas por WhatsApp y conexión con Google Maps. Incluye una demo de una barbería ficticia.
-
-## Sobre Alejandro
-
-- [Perfil](https://jorgecesar7.github.io/#about): aprendió tecnología por su cuenta y hoy trabaja en desarrollo web y SEO técnico para negocios de servicios.
-- Certificación: AWS Certified Cloud Practitioner.
-- Idiomas: español e inglés.
-- Herramientas: HTML, CSS, JavaScript, WordPress, GA4, Tag Manager, Search Console, Screaming Frog, Ahrefs, Bing Webmaster Tools, Clarity.
+- [Cómo poner mi negocio en Google Maps desde el celular](https://jorgecesar7.github.io/como-poner-mi-negocio-en-google-maps/): requisitos, pasos para crear o reclamar la ficha desde el celular, verificación y errores comunes.
 
 ## Contacto
 
+- [Página de contacto](https://jorgecesar7.github.io/contacto/)
 - [WhatsApp 829-551-7567](https://wa.me/18295517567)
 - [Correo](mailto:jorgecesarrevette@gmail.com)
-- [Facebook: Lampstand Web Services](https://www.facebook.com/profile.php?id=100068271384441)
 - [Perfil de Empresa en Google Maps](https://www.google.com/maps?cid=4128158167566416092)
+- [Facebook: Lampstand Web Services](https://www.facebook.com/profile.php?id=100068271384441)
+- [LinkedIn](https://www.linkedin.com/in/jorge-cesar-96657423a)
 - [GitHub](https://github.com/JorgeCesar7)
-- [LinkedIn](https://www.linkedin.com/in/jorge-cesar-96657423a/)
+- [Política de privacidad](https://jorgecesar7.github.io/privacidad/)

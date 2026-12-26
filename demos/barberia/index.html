@@ -1,218 +1,739 @@
-<!doctype html>
-<html lang="es">
+<!DOCTYPE html>
+<html lang="es-DO">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Barbería La Navaja | Barbería en Santo Domingo (demo)</title>
-  <meta name="description" content="Barbería La Navaja en Santo Domingo: corte clásico, fade, barba con toalla caliente y más. Sitio de demostración, negocio ficticio.">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, follow">
-  <meta name="theme-color" content="#141315">
-  <link rel="preload" href="fonts/anton-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="fonts/archivo-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles.css">
-  <script>document.documentElement.classList.add("js");</script>
+  <meta name="description" content="Demostración de diseño editorial para Barbería La Navaja en Santo Domingo. Sitio de portafolio creado por Lampstand Web Services con datos y tarifas ilustrativas.">
+  <meta name="theme-color" content="#171412">
+  <meta property="og:title" content="Barbería La Navaja | Demostración de diseño por Lampstand">
+  <meta property="og:description" content="Maqueta editorial de barbería de autor en Santo Domingo. Proyecto ficticio de demostración de Lampstand Web Services.">
+  <meta property="og:type" content="website">
+  <title>Barbería La Navaja | Demostración de diseño · Lampstand</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-ivory: #F7F3EC;
+      --bg-ivory-soft: #EFE9DF;
+      --bg-espresso: #171412;
+      --bg-espresso-elev: #201C18;
+      --bg-demo-bar: #0D1B2A;
+
+      --brass: #B98B41;
+      --brass-light: #D6AE66;
+      --brass-dim: rgba(185, 139, 65, 0.34);
+
+      --ink-dark: #171412;
+      --ink-dark-muted: #4E463E;
+      --ink-dark-subtle: #6E655A;
+
+      --ink-light: #F7F3EC;
+      --ink-light-muted: #CFC5B7;
+      --ink-light-subtle: #A79C8E;
+
+      --rule-dark: rgba(23, 20, 18, 0.16);
+      --rule-light: rgba(247, 243, 236, 0.15);
+
+      --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+      --container: 1200px;
+      --gutter: clamp(1.25rem, 4vw, 2.5rem);
+      --radius-sm: 2px;
+      --transition: 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--ink-dark);
+      background-color: var(--bg-ivory);
+      overflow-x: clip;
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg, iframe { max-width: 100%; display: block; }
+    a { color: inherit; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    :focus-visible { outline: 2px solid var(--brass-light); outline-offset: 3px; }
+    .skip-link {
+      position: absolute; left: -9999px; top: 0; z-index: 999;
+      background: var(--bg-espresso); color: var(--ink-light);
+      padding: 0.75rem 1.25rem; font-size: 0.875rem; font-weight: 600; text-decoration: none;
+    }
+    .skip-link:focus { left: 0.75rem; top: 0.75rem; }
+    .container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+    .tabular { font-variant-numeric: tabular-nums; }
+
+    .grain-layer {
+      position: fixed; inset: 0; pointer-events: none; z-index: 100; opacity: 0.025;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Demo Bar */
+    .demo-bar {
+      background-color: var(--bg-demo-bar); color: #E7EEF5;
+      font-size: 0.78rem; letter-spacing: 0.02em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .demo-bar-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.75rem 1.25rem; min-height: 2.35rem; padding-block: 0.45rem; flex-wrap: wrap;
+    }
+    .demo-bar-label { display: inline-flex; align-items: center; gap: 0.5rem; color: rgba(231, 238, 245, 0.88); }
+    .demo-bar-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--brass-light); flex-shrink: 0; }
+    .demo-bar-link {
+      text-decoration: none; color: #FFFFFF; font-weight: 600;
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      border-bottom: 1px solid rgba(214, 174, 102, 0.5); padding-bottom: 1px;
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .demo-bar-link:hover { color: var(--brass-light); border-color: var(--brass-light); }
+
+    /* Header */
+    .site-header {
+      background-color: var(--bg-espresso); color: var(--ink-light);
+      border-bottom: 1px solid var(--rule-light); position: sticky; top: 0; z-index: 50;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; min-height: 4.5rem; gap: 1.5rem; }
+    .brand { display: inline-flex; align-items: center; gap: 0.8rem; text-decoration: none; min-width: 0; }
+    .brand-mark { width: 34px; height: 34px; flex-shrink: 0; }
+    .brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+    .brand-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; letter-spacing: -0.01em; color: var(--ink-light); }
+    .brand-sub { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--brass-light); margin-top: 0.2rem; }
+    .nav-list { display: flex; align-items: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+    .nav-link { text-decoration: none; font-size: 0.875rem; font-weight: 500; color: var(--ink-light-muted); transition: color var(--transition); padding-block: 0.25rem; }
+    .nav-link:hover { color: var(--ink-light); }
+    .nav-cta {
+      display: inline-flex; align-items: center; justify-content: center; text-decoration: none;
+      font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--bg-espresso); background-color: var(--brass-light); padding: 0.65rem 1.2rem;
+      border-radius: var(--radius-sm); transition: background-color var(--transition), transform var(--transition);
+    }
+    .nav-cta:hover { background-color: #E2BE79; transform: translateY(-1px); }
+    .header-actions-mobile { display: flex; align-items: center; gap: 0.6rem; }
+    .mobile-wa-btn {
+      display: none; width: 42px; height: 42px; border-radius: var(--radius-sm);
+      background-color: var(--brass-light); color: var(--bg-espresso);
+      align-items: center; justify-content: center; text-decoration: none; flex-shrink: 0;
+    }
+    .menu-toggle {
+      display: none; background: transparent; border: 1px solid var(--rule-light); color: var(--ink-light);
+      width: 42px; height: 42px; border-radius: var(--radius-sm); align-items: center; justify-content: center; cursor: pointer; padding: 0;
+    }
+
+    /* Typography & Buttons */
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.18em;
+      color: var(--brass-light); margin: 0 0 1.25rem;
+    }
+    .eyebrow::before { content: ""; width: 24px; height: 1px; background-color: currentColor; flex-shrink: 0; }
+    .eyebrow--dark { color: #8E6728; }
+    .section-title {
+      font-family: var(--font-display); font-weight: 400;
+      font-size: clamp(2.15rem, 4.4vw, 3.5rem); line-height: 1.08; letter-spacing: -0.025em;
+      margin: 0; font-variation-settings: "opsz" 72;
+    }
+    .section-title em { font-style: italic; font-weight: 300; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.55rem;
+      text-decoration: none; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.04em;
+      padding: 0.95rem 1.65rem; border-radius: var(--radius-sm); border: 1px solid transparent; cursor: pointer;
+      transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition);
+    }
+    .btn-brass { background-color: var(--brass-light); color: var(--bg-espresso); border-color: var(--brass-light); }
+    .btn-brass:hover { background-color: #E3BF7A; border-color: #E3BF7A; transform: translateY(-1px); }
+    .btn-ghost-light { background-color: transparent; color: var(--ink-light); border-color: var(--rule-light); }
+    .btn-ghost-light:hover { border-color: var(--brass-light); color: var(--brass-light); }
+
+    /* Hero */
+    .hero {
+      background-color: var(--bg-espresso); color: var(--ink-light); position: relative; overflow: hidden;
+      padding-block: clamp(3rem, 7vw, 5.75rem) clamp(2.5rem, 5vw, 4rem);
+      border-bottom: 1px solid var(--rule-light);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(circle at 78% 36%, rgba(185, 139, 65, 0.14), transparent 46%),
+        radial-gradient(circle at 15% 90%, rgba(185, 139, 65, 0.06), transparent 40%);
+    }
+    .hero-grid {
+      position: relative; z-index: 1; display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: clamp(2.5rem, 5vw, 4.75rem); align-items: center;
+    }
+    .hero-title {
+      font-family: var(--font-display); font-weight: 300;
+      font-size: clamp(2.75rem, 6.2vw, 5.15rem); line-height: 1.02; letter-spacing: -0.03em;
+      margin: 0 0 1.5rem; font-variation-settings: "opsz" 144;
+    }
+    .hero-title em { font-style: italic; color: var(--brass-light); font-weight: 300; }
+    .hero-lead { font-size: clamp(1rem, 1.4vw, 1.15rem); line-height: 1.65; color: var(--ink-light-muted); max-width: 50ch; margin: 0 0 2.25rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.2rem; margin-bottom: clamp(2.25rem, 5vw, 3.75rem); }
+    .hero-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; padding-top: 1.5rem; border-top: 1px solid var(--rule-light); }
+    .hero-meta-label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-light-subtle); margin-bottom: 0.3rem; }
+    .hero-meta-value { display: block; font-size: 0.9rem; font-weight: 500; color: var(--ink-light); }
+    .hero-visual { display: flex; justify-content: center; align-items: center; }
+    .emblem-frame {
+      width: 100%; max-width: 410px; background-color: var(--bg-espresso-elev);
+      border: 1px solid var(--brass-dim); padding: clamp(1rem, 2.2vw, 1.4rem);
+      position: relative; box-shadow: 0 32px 70px rgba(0, 0, 0, 0.42);
+    }
+    .emblem-frame::before, .emblem-frame::after { content: ""; position: absolute; width: 14px; height: 14px; border-color: var(--brass-light); border-style: solid; pointer-events: none; }
+    .emblem-frame::before { top: -1px; left: -1px; border-width: 1px 0 0 1px; }
+    .emblem-frame::after { bottom: -1px; right: -1px; border-width: 0 1px 1px 0; }
+    .emblem-svg { width: 100%; height: auto; }
+
+    /* Services Menu */
+    .services { padding-block: clamp(4.25rem, 8vw, 6.75rem); background-color: var(--bg-ivory); }
+    .services-head {
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem;
+      padding-bottom: 2rem; border-bottom: 1px solid var(--rule-dark);
+      margin-bottom: clamp(2.25rem, 4.5vw, 3.25rem); flex-wrap: wrap;
+    }
+    .services-intro { max-width: 40ch; color: var(--ink-dark-muted); font-size: 0.95rem; margin: 0; }
+    .menu-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 4.5rem); }
+    .menu-column-title {
+      font-family: var(--font-display); font-size: 1.45rem; font-weight: 400; letter-spacing: -0.015em;
+      margin: 0 0 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--ink-dark);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+    }
+    .menu-column-tag { font-family: var(--font-body); font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ink-dark-subtle); font-weight: 600; }
+    .menu-list { list-style: none; margin: 0; padding: 0; }
+    .menu-item { padding-block: 1.35rem; border-bottom: 1px solid var(--rule-dark); display: grid; gap: 0.45rem; }
+    .menu-row { display: flex; align-items: baseline; gap: 0.75rem; }
+    .menu-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 500; color: var(--ink-dark); margin: 0; }
+    .menu-leader { flex: 1; border-bottom: 1px dotted rgba(23, 20, 18, 0.34); transform: translateY(-4px); min-width: 1.25rem; }
+    .menu-price { font-weight: 600; font-size: 1rem; color: var(--ink-dark); white-space: nowrap; }
+    .menu-desc { margin: 0; font-size: 0.9rem; color: var(--ink-dark-muted); max-width: 48ch; }
+    .menu-foot { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.2rem; }
+    .menu-duration { font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-dark-subtle); font-weight: 600; }
+    .menu-pick {
+      background: transparent; border: 0; border-bottom: 1px solid var(--brass); color: var(--ink-dark);
+      font-size: 0.78rem; font-weight: 600; padding: 0.15rem 0; cursor: pointer; text-decoration: none;
+      transition: color var(--transition), border-color var(--transition);
+    }
+    .menu-pick:hover { color: #8E6728; border-color: #8E6728; }
+    .services-disclaimer {
+      margin-top: 2.5rem; padding: 1.15rem 1.4rem; background-color: var(--bg-ivory-soft);
+      border-left: 2px solid var(--brass); display: flex; align-items: center; justify-content: space-between;
+      gap: 1rem 2rem; flex-wrap: wrap; font-size: 0.875rem; color: var(--ink-dark-muted);
+    }
+
+    /* Craft Band */
+    .craft { background-color: var(--bg-espresso); color: var(--ink-light); padding-block: clamp(4.5rem, 8.5vw, 7rem); border-block: 1px solid var(--rule-light); }
+    .craft-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2.5rem, 6vw, 5.5rem); align-items: start; }
+    .demo-bar .container, .site-header .container { max-width: 1440px; }
+    .site-footer .container { max-width: 1320px; }
+    .craft-sticky { position: static; }
+    .craft-copy { margin: 1.5rem 0 2rem; color: var(--ink-light-muted); font-size: 0.98rem; max-width: 40ch; }
+    .razor-divider { width: 100%; max-width: 280px; height: auto; opacity: 0.9; }
+    .pillars { display: grid; border-top: 1px solid var(--rule-light); }
+    .pillar { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 1.25rem; padding-block: clamp(1.75rem, 3.2vw, 2.35rem); border-bottom: 1px solid var(--rule-light); align-items: start; }
+    .pillar-num { font-family: var(--font-display); font-size: 1.65rem; font-weight: 300; color: var(--brass-light); line-height: 1.1; }
+    .pillar-title { font-family: var(--font-display); font-size: clamp(1.35rem, 2.2vw, 1.65rem); font-weight: 400; letter-spacing: -0.015em; margin: 0 0 0.55rem; color: var(--ink-light); }
+    .pillar-text { margin: 0; font-size: 0.95rem; color: var(--ink-light-muted); max-width: 52ch; }
+
+    /* Visit & Booking */
+    .visit { background-color: var(--bg-ivory); padding-block: clamp(4.25rem, 8vw, 6.75rem); }
+    .visit-head { max-width: 640px; margin-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+    .visit-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2.25rem, 5vw, 4rem); align-items: start; }
+    .info-stack { display: grid; gap: 2.25rem; }
+    .subhead {
+      font-family: var(--font-display); font-size: 1.35rem; font-weight: 400;
+      margin: 0 0 1rem; padding-bottom: 0.6rem; border-bottom: 1px solid var(--ink-dark);
+      display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem;
+    }
+    .subhead-note { font-family: var(--font-body); font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-dark-subtle); }
+    .hours-list { list-style: none; margin: 0; padding: 0; }
+    .hours-row { display: flex; align-items: baseline; gap: 0.75rem; padding-block: 0.55rem; border-bottom: 1px solid var(--rule-dark); font-size: 0.94rem; }
+    .hours-day { font-weight: 500; color: var(--ink-dark); }
+    .hours-dots { flex: 1; border-bottom: 1px dotted rgba(23, 20, 18, 0.28); transform: translateY(-4px); }
+    .hours-time { color: var(--ink-dark-muted); white-space: nowrap; }
+    .hours-row--closed .hours-time { color: #8E6728; font-weight: 600; }
+    .map-card { border: 1px solid var(--rule-dark); background-color: var(--bg-ivory-soft); overflow: hidden; }
+    .map-frame { width: 100%; height: 255px; border: 0; filter: grayscale(0.45) sepia(0.16) contrast(0.96); }
+    .map-caption { padding: 0.9rem 1.1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-size: 0.84rem; color: var(--ink-dark-muted); border-top: 1px solid var(--rule-dark); }
+
+    .booking-panel { background-color: var(--bg-espresso); color: var(--ink-light); padding: clamp(1.75rem, 3.8vw, 2.75rem); border: 1px solid var(--brass-dim); }
+    .booking-panel .subhead { color: var(--ink-light); border-bottom-color: var(--rule-light); }
+    .booking-panel .subhead-note { color: var(--brass-light); }
+    .booking-lead { margin: 0 0 1.5rem; font-size: 0.9rem; color: var(--ink-light-muted); }
+    .form-grid { display: grid; gap: 1.15rem; }
+    .form-row-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .field { display: grid; gap: 0.4rem; min-width: 0; }
+    .field label { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ink-light-muted); }
+    .field input, .field select, .field textarea {
+      width: 100%; background-color: var(--bg-espresso-elev); border: 1px solid var(--rule-light);
+      border-radius: var(--radius-sm); padding: 0.78rem 0.9rem; color: var(--ink-light); font-size: 0.94rem;
+      transition: border-color var(--transition), background-color var(--transition);
+    }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--brass-light); background-color: #25201B; outline: none; }
+    .field textarea { resize: vertical; min-height: 76px; }
+    .field select option { background-color: var(--bg-espresso); color: var(--ink-light); }
+    .booking-preview { border-top: 1px solid var(--rule-light); border-bottom: 1px solid var(--rule-light); padding-block: 0.9rem; font-size: 0.85rem; color: var(--ink-light-muted); }
+    .booking-preview-label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--brass-light); margin-bottom: 0.25rem; }
+    .booking-note { margin: 0; font-size: 0.76rem; color: var(--ink-light-subtle); line-height: 1.5; }
+
+    /* Footer */
+    .site-footer { background-color: var(--bg-espresso); color: var(--ink-light); border-top: 1px solid var(--rule-light); padding-block: 2.75rem 2.25rem; }
+    .footer-inner { display: flex; align-items: flex-start; justify-content: space-between; gap: 2rem; flex-wrap: wrap; padding-bottom: 1.75rem; border-bottom: 1px solid var(--rule-light); }
+    .footer-brand { max-width: 44ch; }
+    .footer-brand p { margin: 0.75rem 0 0; font-size: 0.88rem; color: var(--ink-light-subtle); }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 1.25rem 2rem; font-size: 0.86rem; align-items: center; }
+    .footer-links a { text-decoration: none; color: var(--ink-light-muted); transition: color var(--transition); }
+    .footer-links a:hover { color: var(--brass-light); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding-top: 1.35rem; font-size: 0.78rem; color: var(--ink-light-subtle); }
+    .footer-bottom a { color: var(--brass-light); text-decoration: none; border-bottom: 1px solid var(--brass-dim); }
+    .footer-bottom a:hover { border-color: var(--brass-light); }
+
+    @media (max-width: 960px) {
+      .hero-grid, .menu-grid, .craft-grid, .visit-grid { grid-template-columns: 1fr; }
+      .craft-sticky { position: static; }
+      .hero-visual { order: -1; }
+      .emblem-frame { max-width: 310px; }
+    }
+    @media (max-width: 720px) {
+      .mobile-wa-btn { display: inline-flex; }
+      .menu-toggle { display: inline-flex; }
+      .site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background-color: var(--bg-espresso); border-bottom: 1px solid var(--rule-light); padding: 1.25rem var(--gutter) 1.5rem; }
+      .site-nav.is-open { display: block; }
+      .nav-list { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .nav-cta { width: 100%; }
+      .hero-meta { grid-template-columns: 1fr; gap: 0.9rem; }
+      .services-head { flex-direction: column; align-items: stretch; gap: 1.25rem; }
+      .services-head > div { width: 100%; }
+      .hero-title { max-width: none; width: 100%; font-size: clamp(2.8rem, 12.2vw, 3.4rem); line-height: 1.03; letter-spacing: -0.02em; font-variation-settings: "opsz" 72; text-wrap: balance; }
+      .section-title { max-width: none; width: 100%; font-size: clamp(2.65rem, 12vw, 3rem); line-height: 1.04; letter-spacing: -0.02em; font-variation-settings: "opsz" 18; text-wrap: balance; }
+      #oficio-title { font-size: clamp(2.55rem, 11.2vw, 2.85rem); font-variation-settings: "opsz" 72; }
+      .hero-lead, .services-intro, .craft-copy, .visit-head { max-width: none; font-size: 0.95rem; line-height: 1.56; text-wrap: initial; text-align: left; }
+      .hero-actions { flex-direction: column; align-items: stretch; width: 100%; gap: 0.75rem; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .form-row-2 { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .pillar { grid-template-columns: 44px minmax(0, 1fr); gap: 0.9rem; }
+      .hero-actions .btn { width: 100%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
 </head>
 <body>
-  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <div class="grain-layer" aria-hidden="true"></div>
+  <a href="#contenido" class="skip-link">Saltar al contenido principal</a>
 
-  <div class="demo-banner">
-    <a href="/pagina-web-para-barberias/">Sitio de demostración creado por Lampstand. Negocio ficticio.</a>
+  <div class="demo-bar" role="region" aria-label="Aviso de demostración de diseño">
+    <div class="container demo-bar-inner">
+      <span class="demo-bar-label">
+        <span class="demo-bar-dot" aria-hidden="true"></span>
+        Demostración de diseño · Lampstand Web Services
+      </span>
+      <a class="demo-bar-link" href="../../trabajos/">Volver a trabajos <span aria-hidden="true">&rarr;</span></a>
+    </div>
   </div>
 
-  <header class="header" id="inicio">
-    <div class="wrap header__inner">
-      <a class="logo" href="#inicio" aria-label="Barbería La Navaja, ir al inicio">
-        <span class="logo__small">Barbería</span>
-        <span class="logo__big">La Navaja</span>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="Barbería La Navaja, inicio">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="37" height="37" rx="2" stroke="#B98B41" stroke-width="1"/>
+          <path d="M13 28L27 12" stroke="#D6AE66" stroke-width="1.6" stroke-linecap="round"/>
+          <path d="M11 26L25 10" stroke="#F7F3EC" stroke-width="1.1" stroke-linecap="round"/>
+          <circle cx="12" cy="28" r="2.2" fill="#D6AE66"/>
+          <path d="M25.5 11.5L29.5 14.5" stroke="#B98B41" stroke-width="1.2" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name">La Navaja</span>
+          <span class="brand-sub">Santo Domingo</span>
+        </span>
       </a>
-      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
-      <nav class="nav" id="menu" aria-label="Principal">
-        <ul>
-          <li><a href="#servicios">Servicios</a></li>
-          <li><a href="#nosotros">Nosotros</a></li>
-          <li><a href="#horario">Horario</a></li>
-          <li><a href="#contacto">Contacto</a></li>
+
+      <div class="header-actions-mobile">
+        <a class="mobile-wa-btn" href="#reservar" aria-label="Reservar por WhatsApp">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+        <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir menú de navegación">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#servicios">Servicios</a></li>
+          <li><a class="nav-link" href="#oficio">El oficio</a></li>
+          <li><a class="nav-link" href="#reservar">Horarios</a></li>
+          <li><a class="nav-cta" href="#reservar">Reservar</a></li>
         </ul>
       </nav>
-      <a class="btn btn--brass btn--sm header__wa" href="https://wa.me/18090000000" target="_blank" rel="noopener">WhatsApp</a>
     </div>
   </header>
 
   <main id="contenido">
-    <section class="hero">
-      <div class="wrap hero__grid">
-        <div class="hero__text">
-          <p class="eyebrow">Santo Domingo</p>
-          <h1>Corte limpio.<br>Sin vueltas.</h1>
-          <p class="hero__sub">Tu barbería en Santo Domingo. Fade, clásico y barba con toalla caliente. Escríbenos y separa tu turno.</p>
-          <div class="hero__actions">
-            <a class="btn btn--brass" href="https://wa.me/18090000000?text=Hola%2C%20quiero%20reservar%20un%20turno%20en%20La%20Navaja" target="_blank" rel="noopener">Reservar por WhatsApp</a>
-            <a class="btn btn--ghost" href="#servicios">Ver servicios</a>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Santo Domingo · Barbería de barrio</p>
+          <h1 class="hero-title" id="hero-title">Cortes clásicos, <em>precisión</em> moderna.</h1>
+          <p class="hero-lead">
+            Silla tranquila, navalete afilado y toalla caliente en el corazón de Santo Domingo. Un ejemplo editorial de cómo se presenta una barbería de autor con reservas directas por WhatsApp.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-brass" href="#reservar">Reservar por WhatsApp <span aria-hidden="true">&rarr;</span></a>
+            <a class="btn btn-ghost-light" href="#servicios">Ver lista de servicios</a>
+          </div>
+          <div class="hero-meta" aria-label="Resumen operativo ilustrativo">
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Ubicación</span>
+              <span class="hero-meta-value">Santo Domingo, RD</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Horario ilustrativo</span>
+              <span class="hero-meta-value tabular">Mar a Dom · 9:00 AM</span>
+            </div>
+            <div class="hero-meta-item">
+              <span class="hero-meta-label">Atención</span>
+              <span class="hero-meta-value">Cita previa por WhatsApp</span>
+            </div>
           </div>
         </div>
-        <figure class="hero__media">
-          <img src="img/barberia-interior.webp" width="1400" height="930" alt="Interior de una barbería con tres sillones de cuero negro, espejos, lámparas colgantes y pared de ladrillo" fetchpriority="high">
-        </figure>
-      </div>
-    </section>
 
-    <section class="section" id="servicios" aria-labelledby="servicios-titulo">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="eyebrow">Lo que hacemos</p>
-          <h2 id="servicios-titulo">Servicios</h2>
-          <p class="section__lead">Dinos qué quieres y te lo hacemos bien. Los precios te los damos por WhatsApp.</p>
-        </div>
-        <ul class="services">
-          <li class="service reveal">
-            <span class="service__num" aria-hidden="true">01</span>
-            <h3>Corte clásico</h3>
-            <p>Tijera y máquina, como siempre. Parejo y fácil de peinar.</p>
-            <p class="service__price">Precio a consultar</p>
-          </li>
-          <li class="service reveal">
-            <span class="service__num" aria-hidden="true">02</span>
-            <h3>Fade</h3>
-            <p>Bajo, medio o alto. Un degradado bien hecho, sin escalones.</p>
-            <p class="service__price">Precio a consultar</p>
-          </li>
-          <li class="service reveal">
-            <span class="service__num" aria-hidden="true">03</span>
-            <h3>Barba con toalla caliente</h3>
-            <p>Toalla caliente, navaja y aceite. Sales con la cara fresca.</p>
-            <p class="service__price">Precio a consultar</p>
-          </li>
-          <li class="service reveal">
-            <span class="service__num" aria-hidden="true">04</span>
-            <h3>Corte + barba</h3>
-            <p>El combo completo para cuando quieres salir listo de una vez.</p>
-            <p class="service__price">Precio a consultar</p>
-          </li>
-          <li class="service reveal">
-            <span class="service__num" aria-hidden="true">05</span>
-            <h3>Cejas</h3>
-            <p>Limpieza y perfilado con navaja. Natural, nada exagerado.</p>
-            <p class="service__price">Precio a consultar</p>
-          </li>
-          <li class="service reveal">
-            <span class="service__num" aria-hidden="true">06</span>
-            <h3>Corte de niño</h3>
-            <p>Paciencia y buen trato para los más pequeños de la casa.</p>
-            <p class="service__price">Precio a consultar</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="section section--alt" id="nosotros" aria-labelledby="nosotros-titulo">
-      <div class="wrap about">
-        <figure class="about__media reveal">
-          <img src="img/corte-navaja.webp" width="960" height="1200" alt="Barbero perfilando con navaja el corte de un cliente con barba, de cerca junto a la oreja" loading="lazy">
-        </figure>
-        <div class="about__text">
-          <p class="eyebrow">Por qué elegirnos</p>
-          <h2 id="nosotros-titulo">Aquí vienes a relajarte, no a esperar</h2>
-          <p class="section__lead">La Navaja es una barbería de barrio. Trabajamos con calma, con buena música y con atención a los detalles.</p>
-          <ul class="points">
-            <li class="reveal">
-              <h3>Te escuchamos primero</h3>
-              <p>Nos dices cómo lo quieres y lo hacemos así. Si tienes una foto, mejor.</p>
-            </li>
-            <li class="reveal">
-              <h3>Herramientas limpias</h3>
-              <p>Desinfectamos todo entre cliente y cliente. Navaja nueva en cada afeitado.</p>
-            </li>
-            <li class="reveal">
-              <h3>Turno por WhatsApp</h3>
-              <p>Escribes, separas tu hora y llegas. Así no pierdes la tarde sentado.</p>
-            </li>
-            <li class="reveal">
-              <h3>Buen ambiente</h3>
-              <p>Buena conversación, cero apuro. Te vas como llegaste: tranquilo, pero recortado.</p>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="section" id="horario" aria-labelledby="horario-titulo">
-      <div class="wrap">
-        <div class="section__head">
-          <p class="eyebrow">Cuándo y dónde</p>
-          <h2 id="horario-titulo">Horario y ubicación</h2>
-        </div>
-        <div class="visit">
-          <div class="hours reveal">
-            <h3>Horario</h3>
-            <dl class="hours__list">
-              <div><dt>Lunes a sábado</dt><dd>9:00 AM a 8:00 PM</dd></div>
-              <div><dt>Domingo</dt><dd>9:00 AM a 2:00 PM</dd></div>
-            </dl>
-            <h3>Dirección</h3>
-            <p>Calle de ejemplo, Santo Domingo, República Dominicana.</p>
-            <p class="muted">Dirección ficticia para esta demostración.</p>
-            <a class="btn btn--ghost" href="https://www.google.com/maps?q=Santo+Domingo" target="_blank" rel="noopener">Abrir en Google Maps</a>
-          </div>
-          <div class="map reveal">
-            <iframe src="https://www.google.com/maps?q=Santo+Domingo&amp;output=embed" title="Mapa de Santo Domingo" width="600" height="450" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <div class="hero-visual">
+          <div class="emblem-frame">
+            <svg class="emblem-svg" viewBox="0 0 420 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Emblema geométrico de Barbería La Navaja con poste de barbero y coordenadas de Santo Domingo">
+              <defs>
+                <clipPath id="poleClip"><rect x="176" y="138" width="68" height="202" rx="4"/></clipPath>
+                <linearGradient id="brassGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E2BE79"/><stop offset="50%" stop-color="#B98B41"/><stop offset="100%" stop-color="#8C6629"/>
+                </linearGradient>
+                <linearGradient id="poleSheen" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#000000" stop-opacity="0.34"/><stop offset="28%" stop-color="#FFFFFF" stop-opacity="0.16"/>
+                  <stop offset="55%" stop-color="#FFFFFF" stop-opacity="0.03"/><stop offset="100%" stop-color="#000000" stop-opacity="0.42"/>
+                </linearGradient>
+              </defs>
+              <rect x="14" y="14" width="392" height="492" fill="#171412" stroke="rgba(185,139,65,0.28)" stroke-width="1"/>
+              <path d="M40 482 L40 212 A170 170 0 0 1 380 212 L380 482 Z" fill="none" stroke="url(#brassGrad)" stroke-width="1.2"/>
+              <path d="M52 470 L52 212 A158 158 0 0 1 368 212 L368 470 Z" fill="none" stroke="rgba(247,243,236,0.14)" stroke-width="1"/>
+              <g stroke="rgba(214,174,102,0.25)" stroke-width="1">
+                <line x1="210" y1="28" x2="210" y2="54"/><line x1="210" y1="448" x2="210" y2="466"/>
+                <line x1="68" y1="239" x2="128" y2="239"/><line x1="292" y1="239" x2="352" y2="239"/>
+              </g>
+              <circle cx="210" cy="239" r="118" fill="none" stroke="rgba(214,174,102,0.22)" stroke-width="1" stroke-dasharray="3 6"/>
+              <circle cx="210" cy="239" r="96" fill="none" stroke="rgba(247,243,236,0.1)" stroke-width="1"/>
+              <text x="210" y="92" text-anchor="middle" fill="#D6AE66" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" font-weight="600" letter-spacing="3.6">MAQUETA EDITORIAL</text>
+              <circle cx="210" cy="116" r="6" fill="url(#brassGrad)"/>
+              <path d="M168 134 C168 122 252 122 252 134 Z" fill="url(#brassGrad)"/>
+              <rect x="164" y="133" width="92" height="6" rx="1" fill="#D6AE66"/>
+              <g clip-path="url(#poleClip)">
+                <rect x="176" y="138" width="68" height="202" fill="#F7F3EC"/>
+                <g fill="#171412">
+                  <polygon points="150,152 270,96 270,124 150,180"/><polygon points="150,208 270,152 270,180 150,236"/>
+                  <polygon points="150,264 270,208 270,236 150,292"/><polygon points="150,320 270,264 270,292 150,348"/>
+                </g>
+                <g fill="#B98B41">
+                  <polygon points="150,182 270,126 270,144 150,200"/><polygon points="150,238 270,182 270,200 150,256"/>
+                  <polygon points="150,294 270,238 270,256 150,312"/><polygon points="150,350 270,294 270,312 150,368"/>
+                </g>
+                <rect x="176" y="138" width="68" height="202" fill="url(#poleSheen)"/>
+              </g>
+              <rect x="176" y="138" width="68" height="202" rx="4" fill="none" stroke="#D6AE66" stroke-width="1"/>
+              <rect x="164" y="339" width="92" height="6" rx="1" fill="#D6AE66"/>
+              <path d="M168 345 C168 357 252 357 252 345 Z" fill="url(#brassGrad)"/>
+              <circle cx="210" cy="362" r="5" fill="url(#brassGrad)"/>
+              <text x="210" y="410" text-anchor="middle" fill="#F7F3EC" font-family="Fraunces, Georgia, serif" font-size="30" font-weight="300" letter-spacing="6">L · N</text>
+              <line x1="158" y1="424" x2="262" y2="424" stroke="rgba(185,139,65,0.45)" stroke-width="1"/>
+              <text x="210" y="444" text-anchor="middle" fill="#CFC5B7" font-family="Plus Jakarta Sans, sans-serif" font-size="9.5" font-weight="500" letter-spacing="2.8">SANTO DOMINGO · 18°29'N 69°56'W</text>
+              <text x="89" y="243" text-anchor="middle" fill="#A79C8E" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">DEMO</text>
+              <text x="331" y="243" text-anchor="middle" fill="#A79C8E" font-family="Plus Jakarta Sans, sans-serif" font-size="9" letter-spacing="2">RD</text>
+            </svg>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section--alt" id="contacto" aria-labelledby="contacto-titulo">
-      <div class="wrap contact">
-        <div class="contact__text">
-          <p class="eyebrow">Contacto</p>
-          <h2 id="contacto-titulo">Separa tu turno</h2>
-          <p class="section__lead">Llena esto y te abre WhatsApp con el mensaje listo. Solo tienes que darle a enviar.</p>
-          <form class="form" id="wa-form" data-wa="18090000000" data-negocio="La Navaja">
-            <div class="field">
-              <label for="nombre">Tu nombre</label>
-              <input id="nombre" name="nombre" type="text" autocomplete="given-name" required>
-            </div>
-            <div class="field">
-              <label for="servicio">Servicio</label>
-              <select id="servicio" name="servicio">
-                <option>Corte clásico</option>
-                <option>Fade</option>
-                <option>Barba con toalla caliente</option>
-                <option>Corte + barba</option>
-                <option>Cejas</option>
-                <option>Corte de niño</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="dia">Día que te conviene</label>
-              <input id="dia" name="dia" type="text" placeholder="Ej: sábado en la mañana">
-            </div>
-            <button class="btn btn--brass" type="submit">Enviar por WhatsApp</button>
-          </form>
-          <p class="contact__alt">¿Prefieres llamar? <a href="tel:+18090000000">(809) 000-0000</a></p>
+    <section class="services" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <div class="services-head">
+          <div>
+            <p class="eyebrow eyebrow--dark">Ejemplo de lista de servicios</p>
+            <h2 class="section-title" id="servicios-title">Tarifas <em>claras</em>, sin sorpresas.</h2>
+          </div>
+          <p class="services-intro">
+            Precios, nombres y duraciones incluidos solo como ejemplo ilustrativo para demostrar cómo se organiza un menú de servicios editorial y escaneable en móvil y escritorio.
+          </p>
         </div>
-        <figure class="contact__media reveal">
-          <img src="img/herramientas.webp" width="1400" height="934" alt="Máquinas de cortar, tijeras, peine y productos para el cabello sobre una tabla de pizarra" loading="lazy">
-        </figure>
+
+        <div class="menu-grid">
+          <div>
+            <h3 class="menu-column-title">Corte y estilo <span class="menu-column-tag">Ejemplo ilustrativo</span></h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-row"><span class="menu-name">Corte clásico</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price tabular">RD$950</span></div>
+                <p class="menu-desc">Tijera y máquina a medida, limpieza de cuello con navalete y peinado con producto mate o brillo suave.</p>
+                <div class="menu-foot"><span class="menu-duration tabular">45 min</span><button class="menu-pick" type="button" data-service="Corte clásico (RD$950 · 45 min)">Seleccionar</button></div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-row"><span class="menu-name">Skin fade y contorno</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price tabular">RD$1,100</span></div>
+                <p class="menu-desc">Degradado limpio a piel desde cero, transición suave y delineado natural de frente y patillas.</p>
+                <div class="menu-foot"><span class="menu-duration tabular">50 min</span><button class="menu-pick" type="button" data-service="Skin fade y contorno (RD$1,100 · 50 min)">Seleccionar</button></div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-row"><span class="menu-name">Padre e hijo</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price tabular">RD$1,600</span></div>
+                <p class="menu-desc">Dos cortes en una misma cita consecutiva. Pensado para un rato cómodo y sin apuros.</p>
+                <div class="menu-foot"><span class="menu-duration tabular">75 min</span><button class="menu-pick" type="button" data-service="Padre e hijo (RD$1,600 · 75 min)">Seleccionar</button></div>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="menu-column-title">Barba y ritual <span class="menu-column-tag">Ejemplo ilustrativo</span></h3>
+            <ul class="menu-list">
+              <li class="menu-item">
+                <div class="menu-row"><span class="menu-name">Perfilado y arreglo de barba</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price tabular">RD$700</span></div>
+                <p class="menu-desc">Volumen balanceado, líneas precisas en mejillas y cuello con navaja, bálsamo y aceite ligero.</p>
+                <div class="menu-foot"><span class="menu-duration tabular">30 min</span><button class="menu-pick" type="button" data-service="Perfilado y arreglo de barba (RD$700 · 30 min)">Seleccionar</button></div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-row"><span class="menu-name">Afeitado con toalla caliente</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price tabular">RD$1,050</span></div>
+                <p class="menu-desc">Doble toalla de vapor, espuma densa aplicada con brocha, pasada al ras y compresa fría calmante.</p>
+                <div class="menu-foot"><span class="menu-duration tabular">45 min</span><button class="menu-pick" type="button" data-service="Afeitado con toalla caliente (RD$1,050 · 45 min)">Seleccionar</button></div>
+              </li>
+              <li class="menu-item">
+                <div class="menu-row"><span class="menu-name">Ritual completo</span><span class="menu-leader" aria-hidden="true"></span><span class="menu-price tabular">RD$1,800</span></div>
+                <p class="menu-desc">Corte a elección, lavado rápido, arreglo de barba o afeitado con toalla caliente y acabado de casa.</p>
+                <div class="menu-foot"><span class="menu-duration tabular">75 min</span><button class="menu-pick" type="button" data-service="Ritual completo (RD$1,800 · 75 min)">Seleccionar</button></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="services-disclaimer" role="note">
+          <span><strong>Nota de demostración:</strong> todos los servicios, tiempos y precios en pesos dominicanos (RD$) son ejemplos ilustrativos para este portafolio y no corresponden a un comercio real.</span>
+          <a class="menu-pick" href="#reservar">Ir al formulario de reserva</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="craft" id="oficio" aria-labelledby="oficio-title">
+      <div class="container craft-grid">
+        <div class="craft-sticky">
+          <p class="eyebrow">El oficio</p>
+          <h2 class="section-title" id="oficio-title">Una silla sin prisa se nota <em>a la semana.</em></h2>
+          <p class="craft-copy">
+            Más allá del corte del día, una buena barbería cuida cómo crece el cabello, cómo reacciona la piel al navalete y qué tan fácil te resulta peinarte cada mañana.
+          </p>
+          <svg class="razor-divider" viewBox="0 0 320 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <line x1="0" y1="32" x2="108" y2="32" stroke="rgba(185,139,65,0.4)" stroke-width="1"/>
+            <path d="M120 35 L196 22 C202 21 206 25 204 30 L124 41 Z" stroke="#D6AE66" stroke-width="1.2" fill="rgba(214,174,102,0.08)"/>
+            <path d="M120 35 L106 43 C102 45 103 50 108 49 L126 42" stroke="#F7F3EC" stroke-width="1.1"/>
+            <circle cx="122" cy="38" r="2.2" fill="#D6AE66"/>
+            <line x1="216" y1="32" x2="320" y2="32" stroke="rgba(185,139,65,0.4)" stroke-width="1"/>
+          </svg>
+        </div>
+
+        <div class="pillars">
+          <article class="pillar">
+            <span class="pillar-num tabular" aria-hidden="true">01</span>
+            <div>
+              <h3 class="pillar-title">Diagnóstico del estilo</h3>
+              <p class="pillar-text">Antes de encender la máquina revisamos remolinos, forma del cráneo, densidad de la barba y cuánto tiempo le dedicas al peinado en casa.</p>
+            </div>
+          </article>
+          <article class="pillar">
+            <span class="pillar-num tabular" aria-hidden="true">02</span>
+            <div>
+              <h3 class="pillar-title">Navalete y toalla caliente</h3>
+              <p class="pillar-text">Cuchilla nueva en cada cliente, vapor tibio para abrir el poro y espuma densa para lograr líneas limpias sin irritar la piel.</p>
+            </div>
+          </article>
+          <article class="pillar">
+            <span class="pillar-num tabular" aria-hidden="true">03</span>
+            <div>
+              <h3 class="pillar-title">Acabado limpio sin prisas</h3>
+              <p class="pillar-text">Tiempo real reservado para cada silla. Verificación de simetría, limpieza cuidadosa de cuello y recomendaciones honestas de mantenimiento.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="visit" id="reservar" aria-labelledby="visit-title">
+      <div class="container">
+        <div class="visit-head">
+          <p class="eyebrow eyebrow--dark">Horarios y citas</p>
+          <h2 class="section-title" id="visit-title">Reserva directa por <em>WhatsApp.</em></h2>
+        </div>
+
+        <div class="visit-grid">
+          <div class="info-stack">
+            <div>
+              <h3 class="subhead">Horario ilustrativo <span class="subhead-note">Lunes a Domingo</span></h3>
+              <ul class="hours-list">
+                <li class="hours-row hours-row--closed"><span class="hours-day">Lunes</span><span class="hours-dots" aria-hidden="true"></span><span class="hours-time">Cerrado</span></li>
+                <li class="hours-row"><span class="hours-day">Martes</span><span class="hours-dots" aria-hidden="true"></span><span class="hours-time tabular">9:30 AM - 7:30 PM</span></li>
+                <li class="hours-row"><span class="hours-day">Miércoles</span><span class="hours-dots" aria-hidden="true"></span><span class="hours-time tabular">9:30 AM - 7:30 PM</span></li>
+                <li class="hours-row"><span class="hours-day">Jueves</span><span class="hours-dots" aria-hidden="true"></span><span class="hours-time tabular">9:30 AM - 7:30 PM</span></li>
+                <li class="hours-row"><span class="hours-day">Viernes</span><span class="hours-dots" aria-hidden="true"></span><span class="hours-time tabular">9:00 AM - 8:00 PM</span></li>
+                <li class="hours-row"><span class="hours-day">Sábado</span><span class="hours-dots" aria-hidden="true"></span><span class="hours-time tabular">9:00 AM - 7:00 PM</span></li>
+                <li class="hours-row"><span class="hours-day">Domingo</span><span class="hours-dots" aria-hidden="true"></span><span class="hours-time tabular">10:00 AM - 3:00 PM</span></li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 class="subhead">Santo Domingo, RD <span class="subhead-note">Vista referencial</span></h3>
+              <div class="map-card">
+                <iframe class="map-frame" title="Mapa referencial de Santo Domingo, República Dominicana" src="https://maps.google.com/maps?q=Santo+Domingo,+Rep%C3%BAblica+Dominicana&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                <div class="map-caption">
+                  <span>Zona general de Santo Domingo (sin dirección real por ser maqueta).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="booking-panel">
+            <h3 class="subhead">Agendar cita <span class="subhead-note">Demo interactiva</span></h3>
+            <p class="booking-lead">Escoja un servicio y un horario referencial para ver cómo el cliente envía su solicitud lista por WhatsApp en segundos.</p>
+
+            <form class="form-grid" id="bookingForm">
+              <div class="field">
+                <label for="b-name">Su nombre</label>
+                <input id="b-name" name="name" type="text" required placeholder="Ej. Carlos Méndez">
+              </div>
+
+              <div class="field">
+                <label for="b-service">Servicio</label>
+                <select id="b-service" name="service">
+                  <option value="Corte clásico (RD$950 · 45 min)">Corte clásico (RD$950 · 45 min)</option>
+                  <option value="Skin fade y contorno (RD$1,100 · 50 min)">Skin fade y contorno (RD$1,100 · 50 min)</option>
+                  <option value="Padre e hijo (RD$1,600 · 75 min)">Padre e hijo (RD$1,600 · 75 min)</option>
+                  <option value="Perfilado y arreglo de barba (RD$700 · 30 min)">Perfilado y arreglo de barba (RD$700 · 30 min)</option>
+                  <option value="Afeitado con toalla caliente (RD$1,050 · 45 min)">Afeitado con toalla caliente (RD$1,050 · 45 min)</option>
+                  <option value="Ritual completo (RD$1,800 · 75 min)">Ritual completo (RD$1,800 · 75 min)</option>
+                </select>
+              </div>
+
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="b-day">Día preferido</label>
+                  <select id="b-day" name="day">
+                    <option value="Hoy">Hoy</option>
+                    <option value="Mañana">Mañana</option>
+                    <option value="Viernes">Viernes</option>
+                    <option value="Sábado">Sábado</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="b-time">Hora aproximada</label>
+                  <select id="b-time" name="time">
+                    <option value="10:00 AM">10:00 AM</option>
+                    <option value="12:00 PM">12:00 PM</option>
+                    <option value="3:00 PM">3:00 PM</option>
+                    <option value="5:30 PM">5:30 PM</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="booking-preview" aria-live="polite">
+                <span class="booking-preview-label">Vista previa del mensaje</span>
+                <span id="msgPreview">Hola, quisiera reservar Corte clásico (RD$950 · 45 min) para Hoy alrededor de las 10:00 AM.</span>
+              </div>
+
+              <button type="submit" class="btn btn-brass" style="width:100%;">Probar envío por WhatsApp <span aria-hidden="true">&rarr;</span></button>
+              <p class="booking-note">Demostración de Lampstand Web Services: el botón abre WhatsApp con el texto armado, sin guardar datos en servidores.</p>
+            </form>
+          </div>
+        </div>
       </div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <div>
-        <p class="logo logo--footer"><span class="logo__small">Barbería</span><span class="logo__big">La Navaja</span></p>
-        <p class="muted">Santo Domingo, República Dominicana</p>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <span class="brand-name">Barbería La Navaja</span>
+          <p>Proyecto ficticio de demostración editorial en Santo Domingo. Diseñado y programado a mano para mostrar cómo se ve un sitio real listo para móvil, WhatsApp y Google.</p>
+        </div>
+        <nav class="footer-links" aria-label="Navegación de pie de página">
+          <a href="#servicios">Servicios</a>
+          <a href="#oficio">El oficio</a>
+          <a href="#reservar">Horarios</a>
+          <a href="../../trabajos/">Volver a Trabajos</a>
+        </nav>
       </div>
-      <div>
-        <p>Lun a sáb: 9:00 AM a 8:00 PM</p>
-        <p>Dom: 9:00 AM a 2:00 PM</p>
+      <div class="footer-bottom">
+        <span>© 2026 Barbería La Navaja (Maqueta ilustrativa)</span>
+        <span>Hecho por <a href="../../">Lampstand Web Services</a></span>
       </div>
-      <p class="footer__note">Negocio ficticio. <a href="/pagina-web-para-barberias/">Sitio de demostración creado por Lampstand</a>.</p>
     </div>
   </footer>
 
-  <a class="wa-float" href="https://wa.me/18090000000" target="_blank" rel="noopener">WhatsApp</a>
+  <script>
+    (() => {
+      'use strict';
+      const toggle = document.getElementById('menuToggle');
+      const nav = document.getElementById('siteNav');
+      if (toggle && nav) {
+        toggle.addEventListener('click', () => {
+          const open = nav.classList.toggle('is-open');
+          toggle.setAttribute('aria-expanded', String(open));
+        });
+      }
 
-  <script src="script.js" defer></script>
+      const form = document.getElementById('bookingForm');
+      const selService = document.getElementById('b-service');
+      const selDay = document.getElementById('b-day');
+      const selTime = document.getElementById('b-time');
+      const inpName = document.getElementById('b-name');
+      const preview = document.getElementById('msgPreview');
+
+      const buildMsg = () => {
+        const who = (inpName?.value || '').trim();
+        const svc = selService?.value || '';
+        const day = selDay?.value || '';
+        const time = selTime?.value || '';
+        return `Hola${who ? ', soy ' + who : ''}. Quisiera reservar ${svc} para ${day} alrededor de las ${time}.`;
+      };
+
+      const updatePreview = () => {
+        if (preview) preview.textContent = buildMsg();
+      };
+
+      [selService, selDay, selTime, inpName].forEach((el) => {
+        el?.addEventListener('input', updatePreview);
+        el?.addEventListener('change', updatePreview);
+      });
+
+      document.querySelectorAll('.menu-pick[data-service]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (selService) selService.value = btn.dataset.service;
+          updatePreview();
+          document.getElementById('reservar')?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const msg = `${buildMsg()} (Enviado desde la demo de Lampstand)`;
+        window.open(`https://wa.me/18295517567?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      });
+    })();
+  </script>
 </body>
 </html>
