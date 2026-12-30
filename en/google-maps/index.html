@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/styles.css?v=20261229a">
+  <link rel="stylesheet" href="../../css/styles.css?v=20261230c">
   <script>
     var loadTags = function () {
       var s = document.createElement('script'); s.async = true;
@@ -170,26 +170,76 @@
       </div>
     </section>
 
-    <section class="section" id="no-aparece" style="padding-top:0;">
+    <section class="section mp-band" id="no-aparece">
       <div class="wrap">
-        <div class="section-head">
+        <div class="mp-head">
           <h2>Why isn't my business showing up on Google Maps?</h2>
           <p>Your business may not show up on Google Maps for one of these 5 reasons:</p>
-          <ol class="plain-steps">
-            <li><strong>The profile isn't verified.</strong> Google asks you to confirm that the business is yours.</li>
-            <li><strong>The profile is new.</strong> Google says it can take up to 30 days to appear consistently.</li>
-            <li><strong>The category is wrong.</strong> A pizza restaurant listed as a store may show up less when someone searches for pizza.</li>
-            <li><strong>The same place has two profiles.</strong> Reviews get split and customers get confused.</li>
-            <li><strong>The customer is far away, or better known businesses are closer.</strong> Google looks at distance, reviews and how complete your information is.</li>
+        </div>
+        <div class="mp-grid">
+          <div class="mp" data-step="1" aria-hidden="true">
+            <svg viewBox="0 0 600 560" preserveAspectRatio="xMidYMid slice">
+              <path class="sea" d="M0 470C90 452 150 486 250 470S420 440 600 474V560H0z"/>
+              <path class="river" d="M470-10C440 80 505 150 478 230S430 360 452 462"/>
+              <path class="park" d="M58 70h120v88H58zM300 330h92v74h-92z"/>
+              <path class="st" d="M0 40h600M0 118h600M0 190h470M0 262h460M0 330h440M0 402h445M36 0v462M112 0v470M196 0v474M280 0v464M364 0v452M432 0v440M520 60v380M560 0v460"/>
+              <path class="av" d="M-10 226L610 150M150-10L330 470M0 436C120 420 240 440 445 420"/>
+              <circle class="mp-zone" cx="165" cy="330" r="112"/>
+              <g transform="translate(110 300)"><g class="mp-pin rival"><path d="M0 0C-15-19-21-29-21-41a21 21 0 1 1 42 0C21-29 15-19 0 0z"/><circle cy="-41" r="8"/></g></g><g transform="translate(222 372)"><g class="mp-pin rival"><path d="M0 0C-15-19-21-29-21-41a21 21 0 1 1 42 0C21-29 15-19 0 0z"/><circle cy="-41" r="8"/></g></g><g transform="translate(96 408)"><g class="mp-pin rival"><path d="M0 0C-15-19-21-29-21-41a21 21 0 1 1 42 0C21-29 15-19 0 0z"/><circle cy="-41" r="8"/></g></g>
+              <g class="mp-client" transform="translate(165 330)"><circle r="17"/><circle r="8"/></g>
+              <circle class="mp-ring" cx="372" cy="166" r="52" pathLength="100"/>
+              <g transform="translate(372 230)"><g class="mp-pin you"><path d="M0 0C-15-19-21-29-21-41a21 21 0 1 1 42 0C21-29 15-19 0 0z"/><circle cy="-41" r="8"/></g></g>
+              <g class="mp-dup" transform="translate(372 230)"><g class="mp-pin you"><path d="M0 0C-15-19-21-29-21-41a21 21 0 1 1 42 0C21-29 15-19 0 0z"/><circle cy="-41" r="8"/></g></g>
+            </svg>
+            <span class="mp-search">pizza near me</span>
+            <span class="mp-tag" data-s="1">Not verified</span>
+            <span class="mp-tag" data-s="2">New: up to 30 days</span>
+            <span class="mp-tag" data-s="3">Category: store</span>
+            <span class="mp-tag" data-s="4">2 profiles, 1 business</span>
+            <span class="mp-tag" data-s="5">Far from the customer</span>
+          </div>
+          <ol class="mp-list">
+            <li data-s="1" class="on">
+              <h3>The profile isn't verified</h3>
+              <p>Google asks you to confirm that the business is yours.</p>
+            </li>
+            <li data-s="2">
+              <h3>The profile is new</h3>
+              <p>Google says it can take up to 30 days to appear consistently.</p>
+            </li>
+            <li data-s="3">
+              <h3>The category is wrong</h3>
+              <p>A pizza restaurant listed as a store may show up less when someone searches for pizza.</p>
+            </li>
+            <li data-s="4">
+              <h3>The same place has two profiles</h3>
+              <p>Reviews get split and customers get confused.</p>
+            </li>
+            <li data-s="5">
+              <h3>The customer is far away, or better known businesses are closer</h3>
+              <p>Google looks at distance, reviews and how complete your information is.</p>
+            </li>
           </ol>
-          <p>Nobody can pay Google for a higher spot in the regular map results. What can be fixed is the information on your profile, and that is the first thing I check.</p>
-          <p>See the case of <a class="text-link" href="../work/#local-101">Local 101 Bakery</a>: I optimized its profile in mid-November 2026, and it went from 55 interactions that month to 96 in December so far.</p>
         </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top:0;">
+    <section class="section">
       <div class="wrap">
+        <div class="pf-grid">
+          <div>
+            <h2>Can you pay to rank higher on Google Maps?</h2>
+            <p class="pf-say">Nobody can pay Google for a higher spot in the regular map results. What can be fixed is the information on your profile, and that is the first thing I check.</p>
+          </div>
+          <div class="pf-case card-mint" data-in>
+            <p class="pf-name">Local 101 Bakery</p>
+            <div class="pf-bars" aria-hidden="true">
+              <div style="--p:0.573"><b>55</b><i></i><span>November</span></div>
+              <div style="--p:1"><b>96</b><i></i><span>December</span></div>
+            </div>
+            <p>See the case of <a class="text-link" href="../work/#local-101">Local 101 Bakery</a>: I optimized its profile in mid-November 2026, and it went from 55 interactions that month to 96 in December so far.</p>
+          </div>
+        </div>
         <div class="inner-cta-band">
           <div>
             <h2>Want to know how your business looks on Google Maps today?</h2>
@@ -208,13 +258,13 @@
           <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 6c2.5 2 3.5 4.2 3.5 6a3.5 3.5 0 0 1-7 0c0-1.8 1-4 3.5-6Z"/><path d="M8 21h8"/><path d="M12 15.5V21"/></svg></span><span>Lampstand Web Services</span></a>
           <p class="footer-about">Websites and SEO for businesses in Santo Domingo and across the Dominican Republic.</p>
         </div>
-        <div class="footer-col"><h3>Services</h3><ul><li><a href="../web-design/">Websites</a></li><li><a href="./">Google Maps</a></li><li><a href="../seo/">SEO</a></li></ul></div>
-        <div class="footer-col"><h3>Explore</h3><ul><li><a href="../work/">Work</a></li><li><a href="../add-business-to-google-maps/">Google Maps guide</a></li><li><a href="../privacy/">Privacy policy</a></li></ul></div>
-        <div class="footer-col"><h3>Contact</h3><ul><li><a href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer">WhatsApp: 829-551-7567</a></li><li><a href="mailto:jorgecesarrevette@gmail.com">jorgecesarrevette@gmail.com</a></li><li><a href="https://www.linkedin.com/in/jorge-cesar-96657423a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li>Santo Domingo, DR</li></ul></div>
+        <div class="footer-col"><p class="footer-title">Services</p><ul><li><a href="../web-design/">Websites</a></li><li><a href="./">Google Maps</a></li><li><a href="../seo/">SEO</a></li></ul></div>
+        <div class="footer-col"><p class="footer-title">Explore</p><ul><li><a href="../work/">Work</a></li><li><a href="../add-business-to-google-maps/">Google Maps guide</a></li><li><a href="../privacy/">Privacy policy</a></li></ul></div>
+        <div class="footer-col"><p class="footer-title">Contact</p><ul><li><a href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer">WhatsApp: 829-551-7567</a></li><li><a href="mailto:jorgecesarrevette@gmail.com">jorgecesarrevette@gmail.com</a></li><li><a href="https://www.linkedin.com/in/jorge-cesar-96657423a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li>Santo Domingo, DR</li></ul></div>
       </div>
       <div class="footer-bottom"><span>© 2026 Lampstand Web Services</span><span>Built by Jorge Alejandro Cesar</span></div>
     </div>
   </footer>
-  <script src="../../js/main.js?v=20261229a"></script>
+  <script src="../../js/main.js?v=20261230c"></script>
 </body>
 </html>

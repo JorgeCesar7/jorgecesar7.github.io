@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=20261229a">
+  <link rel="stylesheet" href="../css/styles.css?v=20261230c">
   <script>
     var loadTags = function () {
       var s = document.createElement('script'); s.async = true;
@@ -110,7 +110,7 @@
   </header>
 
   <main id="main" class="guide-page">
-    <div class="guide-container">
+    <article class="guide-container">
       <header class="guide-header">
         <nav class="breadcrumbs" aria-label="Ruta de navegación">
           <a href="../">Inicio</a> / <a href="../google-maps/">Google Maps</a> / <span>Cómo poner mi negocio en Google Maps</span>
@@ -130,8 +130,8 @@
       </header>
 
       <div class="guide-layout">
-        <aside class="guide-toc" aria-label="Contenido de la guía">
-          <nav>
+        <div class="guide-toc">
+          <nav aria-label="Contenido de la guía">
             <p class="guide-toc-label">En esta guía</p>
             <ol class="guide-toc-list">
               <li><a href="#requisitos">Requisitos para empezar</a></li>
@@ -142,11 +142,11 @@
               <li><a href="#preguntas">Preguntas frecuentes</a></li>
             </ol>
           </nav>
-        </aside>
+        </div>
 
-        <article class="guide-article">
-          <section class="guide-section guide-section--first" id="requisitos">
-            <aside class="guide-callout guide-callout--emerald" aria-labelledby="callout-prep-title">
+        <div class="guide-article">
+          <section class="guide-section guide-section--first" id="requisitos" aria-labelledby="callout-prep-title">
+            <div class="guide-callout guide-callout--emerald">
               <div class="guide-callout-head">
                 <h2 id="callout-prep-title">Requisitos para empezar</h2>
                 <span>100% gratis en Google</span>
@@ -174,7 +174,7 @@
                   <dd>Video corto del local desde el celular</dd>
                 </div>
               </dl>
-            </aside>
+            </div>
           </section>
 
           <section class="guide-section" id="pasos">
@@ -234,21 +234,21 @@
             </ol>
           </section>
 
-          <section class="guide-section" id="verificacion">
-            <aside class="guide-callout guide-callout--emerald" aria-labelledby="callout-video-title">
+          <section class="guide-section" id="verificacion" aria-labelledby="callout-video-title">
+            <div class="guide-callout guide-callout--emerald">
               <div class="guide-callout-head">
                 <h2 id="callout-video-title">Verificación en Google</h2>
                 <span>Paso obligatorio</span>
               </div>
               <p class="guide-callout-body">Después de registrar sus datos, Google pide confirmar que el negocio es real. Google elige el método de verificación y puede pedirle un video corto desde el celular. Si su verificación fue rechazada o quiere dejarla lista sin perder tiempo, puedo revisarla con usted.</p>
-            </aside>
+            </div>
           </section>
 
           <section class="guide-section" id="errores">
             <h2>Por qué muchas fichas no aparecen bien en Google Maps</h2>
             <p class="guide-prose">Crear la ficha toma unos minutos, pero mantenerla visible frente a su competencia requiere criterio. Estos son los fallos que más veo al auditar perfiles en Santo Domingo:</p>
 
-            <div class="guide-callout guide-callout--amber" role="region" aria-label="Fallos frecuentes en perfiles de Google Maps">
+            <section class="guide-callout guide-callout--amber" aria-label="Fallos frecuentes en perfiles de Google Maps">
               <div class="guide-compare">
                 <div class="guide-compare-row">
                   <div class="guide-compare-bad">
@@ -286,7 +286,7 @@
                   </div>
                 </div>
               </div>
-            </div>
+            </section>
             <p class="guide-prose" style="margin:18px 0 0;">Si ya verificó su perfil y sigue sin salir, lea <a class="text-link" href="../google-maps/#no-aparece">por qué su negocio no aparece en Google Maps</a>.</p>
             <p class="guide-prose" style="margin:18px 0 0;">¿Prefiere evitar rechazos o no tiene tiempo para configurar su ficha? <a href="https://wa.me/18295517567?text=Hola%20Alejandro%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20Google%20Maps%20y%20quiero%20ayuda%20con%20mi%20perfil." target="_blank" rel="noopener noreferrer" style="color:var(--emerald);font-weight:600;text-decoration:underline;">Escríbame por WhatsApp</a> y lo reviso con usted.</p>
           </section>
@@ -311,19 +311,19 @@
             <h2>Preguntas frecuentes</h2>
             <div class="cx-faq-list" style="margin-top:16px;">
               <details class="cx-faq-item">
-                <summary>¿Es gratis poner mi negocio en Google Maps?</summary>
+                <summary><h3>¿Es gratis poner mi negocio en Google Maps?</h3></summary>
                 <p>Sí. Crear, reclamar y verificar su ficha en <strong>Google Business Profile</strong> es completamente gratis. Google no cobra mensualidad por aparecer en el mapa ni por recibir llamadas o mensajes desde su perfil. Solo paga si decide contratar anuncios o si prefiere delegar la configuración y gestión mensual.</p>
               </details>
               <details class="cx-faq-item">
-                <summary>¿Cuánto tarda un negocio en aparecer en Google Maps después de verificarlo?</summary>
+                <summary><h3>¿Cuánto tarda un negocio en aparecer en Google Maps después de verificarlo?</h3></summary>
                 <p>Google puede tardar hasta 5 días hábiles en revisar la verificación, y en algunos casos más. Después de verificado, un perfil nuevo puede tardar hasta 30 días en aparecer de forma constante en las búsquedas, según la ayuda oficial de Google.</p>
               </details>
               <details class="cx-faq-item">
-                <summary>¿Qué requisitos necesito para poner mi negocio en Google Maps?</summary>
+                <summary><h3>¿Qué requisitos necesito para poner mi negocio en Google Maps?</h3></summary>
                 <p>Necesita una cuenta de Google propia, el nombre real del negocio (igual al de su letrero o facturas), una categoría principal específica, un teléfono activo y una dirección física o zona de servicio. Si trabaja desde casa o a domicilio en República Dominicana, puede ocultar su dirección exacta y mostrar solo las zonas que atiende.</p>
               </details>
               <details class="cx-faq-item">
-                <summary>¿Cómo verificar mi negocio en Google Maps si no tengo local físico?</summary>
+                <summary><h3>¿Cómo verificar mi negocio en Google Maps si no tengo local físico?</h3></summary>
                 <p>Configure su ficha como negocio de área de servicio y oculte su dirección. Para verificarlo sin local abierto al público, Google suele pedir un video corto desde el celular mostrando sus herramientas, materiales de trabajo, vehículo rotulado o comprobantes a nombre del negocio.</p>
               </details>
             </div>
@@ -339,9 +339,9 @@
               <a href="https://wa.me/18295517567?text=Hola%20Alejandro%2C%20le%C3%AD%20la%20gu%C3%ADa%20de%20Google%20Maps%20y%20quiero%20revisar%20mi%20perfil." target="_blank" rel="noopener noreferrer">WhatsApp</a>.
             </p>
           </footer>
-        </article>
+        </div>
       </div>
-    </div>
+    </article>
   </main>
 
   <footer class="site-footer">
@@ -351,13 +351,13 @@
           <a class="brand" href="../"><span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 6c2.5 2 3.5 4.2 3.5 6a3.5 3.5 0 0 1-7 0c0-1.8 1-4 3.5-6Z"/><path d="M8 21h8"/><path d="M12 15.5V21"/></svg></span><span>Lampstand Web Services</span></a>
           <p class="footer-about">Páginas web y posicionamiento en Google para negocios en Santo Domingo y toda República Dominicana.</p>
         </div>
-        <div class="footer-col"><h3>Servicios</h3><ul><li><a href="../paginas-web/">Páginas web</a></li><li><a href="../google-maps/">Google Maps</a></li><li><a href="../seo-tecnico/">SEO y Google</a></li></ul></div>
-        <div class="footer-col"><h3>Explorar</h3><ul><li><a href="../trabajos/">Trabajos</a></li><li><a href="./">Guía de Google Maps</a></li><li><a href="../privacidad/">Política de privacidad</a></li></ul></div>
-        <div class="footer-col"><h3>Contacto</h3><ul><li><a href="../contacto/">Página de contacto</a></li><li><a href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer">WhatsApp: 829-551-7567</a></li><li><a href="mailto:jorgecesarrevette@gmail.com">jorgecesarrevette@gmail.com</a></li><li><a href="https://www.linkedin.com/in/jorge-cesar-96657423a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li>Santo Domingo, RD</li></ul></div>
+        <div class="footer-col"><p class="footer-title">Servicios</p><ul><li><a href="../paginas-web/">Páginas web</a></li><li><a href="../google-maps/">Google Maps</a></li><li><a href="../seo-tecnico/">SEO y Google</a></li></ul></div>
+        <div class="footer-col"><p class="footer-title">Explorar</p><ul><li><a href="../trabajos/">Trabajos</a></li><li><a href="./">Guía de Google Maps</a></li><li><a href="../privacidad/">Política de privacidad</a></li></ul></div>
+        <div class="footer-col"><p class="footer-title">Contacto</p><ul><li><a href="../contacto/">Página de contacto</a></li><li><a href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer">WhatsApp: 829-551-7567</a></li><li><a href="mailto:jorgecesarrevette@gmail.com">jorgecesarrevette@gmail.com</a></li><li><a href="https://www.linkedin.com/in/jorge-cesar-96657423a" target="_blank" rel="noopener noreferrer">LinkedIn</a></li><li>Santo Domingo, RD</li></ul></div>
       </div>
       <div class="footer-bottom"><span>© 2026 Lampstand Web Services</span><span>Hecho por Jorge Alejandro Cesar</span></div>
     </div>
   </footer>
-  <script src="../js/main.js?v=20261229a"></script>
+  <script src="../js/main.js?v=20261230c"></script>
 </body>
 </html>

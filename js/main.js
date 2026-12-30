@@ -157,4 +157,60 @@
       });
     });
   }
+
+  // Entrances for charts and the proposal sheet
+  if ('IntersectionObserver' in window) {
+    const seen = new IntersectionObserver((entries) => entries.forEach((e) => {
+      const el = e.target;
+      const lamps = el.querySelector('.rs-lamps');
+      if (!e.isIntersecting) {
+        if (el.dataset.in) return;
+        el.dataset.in = 'waiting';
+        el.classList.add('wait');
+        if (lamps) setLamps('start');
+        return;
+      }
+      if (lamps && el.dataset.in) setTimeout(() => setLamps('end'), 700);
+      el.classList.remove('wait');
+      seen.unobserve(el);
+    }), { threshold: 0.2 });
+    document.querySelectorAll('[data-in]').forEach((el) => seen.observe(el));
+
+    // Google Maps page: the reason being read drives the map
+    const map = document.querySelector('.mp');
+    if (map) {
+      const reasons = [...document.querySelectorAll('.mp-list li')];
+      const reading = new IntersectionObserver((entries) => entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        map.dataset.step = e.target.dataset.s;
+        reasons.forEach((li) => li.classList.toggle('on', li === e.target));
+      }), { rootMargin: window.innerWidth > 960 ? '-45% 0px -54% 0px' : '-66% 0px -33% 0px' });
+      reasons.forEach((li) => reading.observe(li));
+    }
+  }
+
+  // SEO page: 100 pages, before and after
+  function setLamps(state) {
+    document.querySelector('.rs-lamps').dataset.state = state;
+    document.querySelectorAll('[data-lamps]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lamps === state)));
+  }
+  document.querySelectorAll('[data-lamps]').forEach((b) => b.addEventListener('click', () => setLamps(b.dataset.lamps)));
+
+  // Before and after slider
+  document.querySelectorAll('.ba input').forEach((r) => {
+    const cut = () => r.parentElement.style.setProperty('--cut', `${r.value}%`);
+    r.addEventListener('input', cut);
+    addEventListener('pageshow', cut);
+  });
+
+  // Quote builder: the answers travel in the WhatsApp message
+  const quote = document.querySelector('.cf');
+  if (quote) {
+    const link = quote.querySelector('.btn');
+    const base = link.href;
+    const update = () => { link.href = base + encodeURIComponent(' ' + [...quote.querySelectorAll('input:checked')].map((i) => i.value).join(' ')); };
+    quote.addEventListener('change', update);
+    // Also after Back, when the browser restores the answers by itself
+    addEventListener('pageshow', update);
+  }
 })();
