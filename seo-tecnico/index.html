@@ -1,29 +1,32 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es-DO">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SEO y Posicionamiento en Google en Santo Domingo | Lampstand Web Services</title>
+  <title>SEO en Santo Domingo, República Dominicana | Lampstand</title>
   <meta name="description" content="Posicionamiento en Google y SEO técnico para negocios en Santo Domingo. Corrijo errores que frenan su página web y la preparo para recibir clientes reales.">
   <link rel="canonical" href="https://jorgecesar7.github.io/seo-tecnico/">
+  <link rel="alternate" hreflang="es-DO" href="https://jorgecesar7.github.io/seo-tecnico/">
+  <link rel="alternate" hreflang="en" href="https://jorgecesar7.github.io/en/seo/">
+  <link rel="alternate" hreflang="x-default" href="https://jorgecesar7.github.io/seo-tecnico/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lampstand Web Services">
   <meta property="og:locale" content="es_DO">
-  <meta property="og:title" content="SEO y Posicionamiento en Google en Santo Domingo | Lampstand Web Services">
+  <meta property="og:title" content="SEO en Santo Domingo, República Dominicana | Lampstand">
   <meta property="og:description" content="Auditoría y optimización de páginas web que ya existen para aparecer mejor en Google y atraer más mensajes.">
   <meta property="og:url" content="https://jorgecesar7.github.io/seo-tecnico/">
   <meta property="og:image" content="https://jorgecesar7.github.io/img/og-lampstand.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A7B50'/><path d='M16 6c3 3 4.5 5.5 4.5 8a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-8zM11 24h10M16 18.5V24' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=20261226y">
+  <link rel="stylesheet" href="../css/styles.css?v=20261229a">
   <script>
-    if (!document.prerendering) {
+    var loadTags = function () {
       var s = document.createElement('script'); s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BB15ZYWV15';
       document.head.appendChild(s);
@@ -31,7 +34,11 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date()); gtag('config', 'G-BB15ZYWV15');
       (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "z00vw6f5f6");
-    }
+    };
+    var whenIdle = function () { (window.requestIdleCallback || setTimeout)(loadTags, { timeout: 2000 }); };
+    var afterLoad = function () { if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true }); };
+    if (document.prerendering) document.addEventListener('prerenderingchange', afterLoad, { once: true });
+    else afterLoad();
   </script>
   <script type="application/ld+json">
   {
@@ -41,7 +48,7 @@
         "@type": "WebPage",
         "@id": "https://jorgecesar7.github.io/seo-tecnico/#webpage",
         "url": "https://jorgecesar7.github.io/seo-tecnico/",
-        "name": "SEO y Posicionamiento en Google en Santo Domingo | Lampstand Web Services",
+        "name": "SEO en Santo Domingo, República Dominicana | Lampstand",
         "isPartOf": { "@id": "https://jorgecesar7.github.io/#website" },
         "about": { "@id": "https://jorgecesar7.github.io/seo-tecnico/#service" },
         "inLanguage": "es-DO"
@@ -66,10 +73,11 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../" aria-label="Lampstand Web Services, inicio"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 6c2.5 2 3.5 4.2 3.5 6a3.5 3.5 0 0 1-7 0c0-1.8 1-4 3.5-6Z"/><path d="M8 21h8"/><path d="M12 15.5V21"/></svg></span><span>Lampstand</span></a>
-      <nav class="main-nav" aria-label="Navegación principal">
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
         <a href="../paginas-web/">Páginas web</a>
         <a href="../google-maps/">Google Maps</a>
         <a href="./" aria-current="page">SEO y Google</a>
@@ -77,18 +85,15 @@
         <a href="../contacto/">Contacto</a>
       </nav>
       <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Idioma">
-          <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
+        <a class="lang-link" href="../en/seo/" lang="en" hreflang="en">English</a>
         <a class="btn btn-primary btn-sm" href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a class="mobile-wa-btn" href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-hero" style="background:var(--bg);border-bottom:1px solid var(--border-strong);">
       <div class="wrap page-hero-grid">
         <div>
@@ -96,7 +101,7 @@
             <a href="../">Inicio</a> / <span>SEO y Google</span>
           </nav>
           <h1>SEO y posicionamiento en Google para negocios en Santo Domingo</h1>
-          <p class="hero-lead">Si su negocio ya tiene página web pero casi nadie le escribe desde Google, reviso qué la está frenando por dentro y la ordeno para que Google y las respuestas con inteligencia artificial la entiendan y recomienden mejor.</p>
+          <p class="hero-lead">El SEO es el trabajo que ayuda a que su página web salga en Google cuando alguien busca lo que usted vende. Si ya tiene página y casi nadie le escribe desde Google, reviso qué la está frenando y lo corrijo yo mismo.</p>
           <div class="hero-ctas">
             <a class="btn btn-primary" href="https://wa.me/18295517567?text=Hola%20Alejandro%2C%20necesito%20revisar%20el%20SEO%20de%20mi%20p%C3%A1gina." target="_blank" rel="noopener noreferrer">Solicitar revisión</a>
             <a class="btn btn-secondary" href="../trabajos/">Ver caso real</a>
@@ -127,7 +132,7 @@
           </article>
           <article class="color-card color-card-compact card-ochre">
             <div class="cc-copy">
-              <h3>Qué página responde cada búsqueda</h3>
+              <h3>Qué página responde a cada búsqueda</h3>
               <p>Ordeno sus servicios y guías para que cada búsqueda importante tenga su lugar claro, sin páginas repetidas que compitan entre sí.</p>
             </div>
           </article>
@@ -140,9 +145,28 @@
         </div>
 
         <article class="card" style="margin-top:28px;background:var(--surface);">
-          <h3>Para empresas y equipos remotos</h3>
-          <p>Si busca un perfil técnico para una empresa o equipo remoto, también trabajo arquitectura de temas, datos estructurados, velocidad real en celular (Core Web Vitals), visibilidad en motores de respuesta e inteligencia artificial (AEO y GEO) y medición con Google Search Console, Google Analytics 4 y Google Tag Manager. Puede revisar resultados verificados en <a href="../trabajos/" style="color:var(--emerald);font-weight:600;text-decoration:underline;">trabajos reales y casos de SEO</a>.</p>
+          <h3>SEO técnico para empresas</h3>
+          <p>Si su empresa tiene un sitio grande, también ordeno sus temas y secciones, mejoro la velocidad en celular y preparo las páginas para que Google y asistentes como ChatGPT las entiendan. Nadie puede garantizar que lo mencionen. Puede ver los resultados en <a href="../trabajos/" style="color:var(--emerald);font-weight:600;text-decoration:underline;">trabajos reales y casos de SEO</a>.</p>
         </article>
+      </div>
+    </section>
+
+    <section class="section" id="resultados" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Resultados de SEO en República Dominicana</h2>
+          <p>Sun Star Investments, una empresa de energía solar y construcción, pasó de 5 a 90 clics al mes en Google entre septiembre y diciembre de 2026. Reorganicé su sitio y publiqué guías con datos locales. Son visitas medidas por Google, no ventas. Vea el <a class="text-link" href="../trabajos/#sun-star">caso de SEO de Sun Star</a>.</p>
+          <p>También trabajé con el equipo de SEO de una agencia en unas 30 páginas web de bufetes de abogados, de mayo de 2025 a diciembre de 2026. Al principio, entre el 50 y el 60% de sus páginas no salía en Google. Al final faltaba entre el 5 y el 10%. Son rangos aproximados de Google Search Console, la herramienta de Google que muestra esos datos.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="precio" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>¿Cuánto cuesta el SEO en República Dominicana?</h2>
+          <p>El precio del SEO depende del tamaño de su página web, de los errores que tenga y de cuánto contenido haga falta. Primero reviso su página gratis. Después le envío por escrito qué haría y el precio cerrado, antes de empezar.</p>
+        </div>
       </div>
     </section>
 
@@ -173,7 +197,6 @@
       <div class="footer-bottom"><span>© 2026 Lampstand Web Services</span><span>Hecho por Jorge Alejandro Cesar</span></div>
     </div>
   </footer>
-  <script src="../js/i18n.js?v=20261226e"></script>
-  <script src="../js/main.js?v=20261226e"></script>
+  <script src="../js/main.js?v=20261229a"></script>
 </body>
 </html>

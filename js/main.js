@@ -1,5 +1,6 @@
 (() => {
   'use strict';
+  const EN = document.documentElement.lang === 'en';
 
   // Mobile nav toggle
   const menuBtn = document.querySelector('.menu-toggle');
@@ -8,31 +9,19 @@
     menuBtn.addEventListener('click', () => {
       const open = mainNav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
+      if (open) mainNav.querySelector('a').focus();
     });
-  }
-
-  // ES / EN switcher synced across pages
-  const langBtns = document.querySelectorAll('.lang-btn');
-  const applyLang = (lang) => {
-    const safe = lang === 'en' ? 'en' : 'es';
-    document.documentElement.lang = safe === 'en' ? 'en' : 'es-DO';
-    document.querySelectorAll('[data-es][data-en]').forEach((el) => {
-      const next = el.getAttribute(`data-${safe}`);
-      if (next !== null) el.textContent = next;
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape' || !mainNav.classList.contains('open')) return;
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.focus();
     });
-    document.querySelectorAll('[data-ph-es][data-ph-en]').forEach((el) => {
-      const next = el.getAttribute(`data-ph-${safe}`);
-      if (next !== null) el.setAttribute('placeholder', next);
+    mainNav.addEventListener('click', (e) => {
+      if (!e.target.closest('a')) return;
+      mainNav.classList.remove('open');
+      menuBtn.setAttribute('aria-expanded', 'false');
     });
-    langBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.lang === safe)));
-    try { localStorage.setItem('lampstand_lang', safe); } catch (_) {}
-    document.dispatchEvent(new CustomEvent('lampstand:lang', { detail: { lang: safe } }));
-  };
-  if (langBtns.length) {
-    let saved = 'es';
-    try { saved = localStorage.getItem('lampstand_lang') || 'es'; } catch (_) {}
-    applyLang(saved);
-    langBtns.forEach((btn) => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
   }
 
   // Native WhatsApp launcher form
@@ -43,16 +32,13 @@
       const name = (waForm.querySelector('#f-name')?.value || '').trim();
       const service = (waForm.querySelector('#f-service')?.value || '').trim();
       const note = (waForm.querySelector('#f-note')?.value || '').trim();
-      const isEn = document.documentElement.lang === 'en';
       const isRemote = waForm.dataset.audience === 'remote';
-      const msg = isEn
-        ? [
-            `Hi Alejandro, I am contacting you from ${name || (isRemote ? 'a remote opportunity' : 'my business')}.`,
-            service ? `I am interested in: ${service}.` : '',
+      const msg = EN ? [
+            `Hi Alejandro, I'm ${name || (isRemote ? 'writing from a company' : 'a business owner in Santo Domingo')}.`,
+            service ? `I'm interested in: ${service}.` : '',
             note ? `Details: ${note}` : ''
-          ].filter(Boolean).join(' ')
-        : [
-            `Hola Alejandro, soy ${name || (isRemote ? 'contacto por una oportunidad remota' : 'dueño de un negocio en Santo Domingo')}.`,
+          ].filter(Boolean).join(' ') : [
+            `Hola Alejandro, soy ${name || (isRemote ? 'contacto de una empresa' : 'dueño de un negocio en Santo Domingo')}.`,
             service ? `Me interesa: ${service}.` : '',
             note ? `Detalle: ${note}` : ''
           ].filter(Boolean).join(' ');
@@ -77,10 +63,10 @@
         document.execCommand('copy');
         ta.remove();
       }
-      btn.textContent = 'Copiado';
+      btn.textContent = EN ? 'Copied' : 'Copiado';
       btn.classList.add('is-copied');
       window.setTimeout(() => {
-        btn.textContent = 'Copiar';
+        btn.textContent = EN ? 'Copy' : 'Copiar';
         btn.classList.remove('is-copied');
       }, 1800);
     });
@@ -89,7 +75,28 @@
   // Audience pill switcher on /contacto/
   const segBtns = document.querySelectorAll('.cx-seg-btn');
   if (segBtns.length) {
-    const presets = {
+    const presets = EN ? {
+      local: {
+        prompt: 'Tell me about your business and what you need to improve. WhatsApp opens with your message ready.',
+        nameLabel: 'Name or business',
+        namePh: 'E.g. North Dental Clinic',
+        serviceLabel: 'How can I help?',
+        options: ['A website for my business', 'Improve my Google Maps profile', 'SEO service', 'Website + Google Maps'],
+        noteLabel: 'Link or short note (optional)',
+        notePh: 'Your city, a link (website, Google Maps or Instagram) and your main goal.',
+        showLinks: false
+      },
+      remote: {
+        prompt: 'Tell me about the project or technical review you need.',
+        nameLabel: 'Your name and company',
+        namePh: 'E.g. Laura Perez, North Agency',
+        serviceLabel: 'What does your company need?',
+        options: ['Website in WordPress or custom code', 'Technical SEO audit', 'Project together with an agency'],
+        noteLabel: 'Link or short note (optional)',
+        notePh: 'A link to your website and what you want to improve.',
+        showLinks: true
+      }
+    } : {
       local: {
         prompt: 'Compártame su negocio y qué necesita mejorar. Abro WhatsApp con su mensaje listo.',
         nameLabel: 'Nombre o negocio',
@@ -106,18 +113,17 @@
         showLinks: false
       },
       remote: {
-        prompt: 'Compártame el proyecto, vacante o auditoría técnica que tiene en mente.',
+        prompt: 'Compártame el proyecto o la revisión técnica que necesita.',
         nameLabel: 'Su nombre y empresa',
         namePh: 'Ej. Laura Pérez, Agencia Norte',
-        serviceLabel: '¿Qué tipo de colaboración busca?',
+        serviceLabel: '¿Qué necesita su empresa?',
         options: [
-          'Posición remota en SEO / AEO / GEO',
-          'Desarrollo web (WordPress / HTML / CSS / JS / Node)',
-          'Auditoría técnica SEO o proyecto puntual',
-          'Colaboración con agencia o equipo'
+          'Página web en WordPress o código a medida',
+          'Auditoría técnica de SEO',
+          'Proyecto junto a una agencia'
         ],
         noteLabel: 'Enlace o contexto breve (opcional)',
-        notePh: 'Enlace a la vacante, sitio web o stack. Trabajo en español e inglés.',
+        notePh: 'Enlace a su sitio web y qué quiere mejorar. Atiendo en español e inglés.',
         showLinks: true
       }
     };

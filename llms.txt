@@ -1,6 +1,6 @@
 # Lampstand Web Services: diseño de páginas web, Google Maps y SEO en Santo Domingo
 
-> Lampstand Web Services es el estudio independiente de Jorge Alejandro Cesar, desarrollador web y especialista en SEO técnico en Santo Domingo, República Dominicana. Diseña páginas web rápidas para negocios, optimiza perfiles de Google Maps y mejora el posicionamiento en Google y respuestas con inteligencia artificial para clientes en RD y proyectos remotos.
+> Lampstand Web Services es el estudio independiente de Jorge Alejandro Cesar, desarrollador web y especialista en SEO técnico en Santo Domingo, República Dominicana. Diseña páginas web rápidas para negocios, optimiza perfiles de Google Maps y mejora el posicionamiento en Google y respuestas con inteligencia artificial para clientes en RD y el exterior.
 
 ## Servicios
 
@@ -10,7 +10,9 @@
 
 ## Portafolio y casos
 
-- [Trabajos y casos verificados](https://jorgecesar7.github.io/trabajos/): Sun Star Investments SRL (web y SEO), Local 101 Bakery (Google Maps), demostración editorial para Barbería La Navaja y Lampstand Web Services.
+- [Trabajos y casos con datos](https://jorgecesar7.github.io/trabajos/): Sun Star Investments SRL (web y SEO), Local 101 Bakery (Google Maps), demostración editorial para Barbería La Navaja y Lampstand Web Services.
+
+- [Web design and SEO in English](https://jorgecesar7.github.io/en/): services, results and contact for English-speaking clients.
 
 ## Guías
 

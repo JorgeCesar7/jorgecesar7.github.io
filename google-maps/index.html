@@ -1,29 +1,32 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es-DO">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Google Maps y SEO Local en Santo Domingo | Lampstand Web Services</title>
-  <meta name="description" content="Optimización y gestión mensual del Perfil de Google Maps en Santo Domingo: categorías correctas, servicios, 8 publicaciones al mes y respuestas a reseñas en 48 horas.">
+  <title>Optimización de Google Maps en Santo Domingo | Lampstand</title>
+  <meta name="description" content="Pongo al día su negocio en Google Maps en Santo Domingo: categoría, horarios, 8 publicaciones al mes y respuesta a reseñas en 48 horas.">
   <link rel="canonical" href="https://jorgecesar7.github.io/google-maps/">
+  <link rel="alternate" hreflang="es-DO" href="https://jorgecesar7.github.io/google-maps/">
+  <link rel="alternate" hreflang="en" href="https://jorgecesar7.github.io/en/google-maps/">
+  <link rel="alternate" hreflang="x-default" href="https://jorgecesar7.github.io/google-maps/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lampstand Web Services">
   <meta property="og:locale" content="es_DO">
-  <meta property="og:title" content="Google Maps y SEO Local en Santo Domingo | Lampstand Web Services">
+  <meta property="og:title" content="Optimización de Google Maps en Santo Domingo | Lampstand">
   <meta property="og:description" content="Organizo y mantengo al día su Perfil de Google para que los clientes cercanos encuentren su negocio y le llamen o escriban primero.">
   <meta property="og:url" content="https://jorgecesar7.github.io/google-maps/">
   <meta property="og:image" content="https://jorgecesar7.github.io/img/og-lampstand.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A7B50'/><path d='M16 6c3 3 4.5 5.5 4.5 8a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-8zM11 24h10M16 18.5V24' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=20261226y">
+  <link rel="stylesheet" href="../css/styles.css?v=20261229a">
   <script>
-    if (!document.prerendering) {
+    var loadTags = function () {
       var s = document.createElement('script'); s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BB15ZYWV15';
       document.head.appendChild(s);
@@ -31,7 +34,11 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date()); gtag('config', 'G-BB15ZYWV15');
       (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "z00vw6f5f6");
-    }
+    };
+    var whenIdle = function () { (window.requestIdleCallback || setTimeout)(loadTags, { timeout: 2000 }); };
+    var afterLoad = function () { if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true }); };
+    if (document.prerendering) document.addEventListener('prerenderingchange', afterLoad, { once: true });
+    else afterLoad();
   </script>
   <script type="application/ld+json">
   {
@@ -41,7 +48,7 @@
         "@type": "WebPage",
         "@id": "https://jorgecesar7.github.io/google-maps/#webpage",
         "url": "https://jorgecesar7.github.io/google-maps/",
-        "name": "Google Maps y SEO Local en Santo Domingo | Lampstand Web Services",
+        "name": "Optimización de Google Maps en Santo Domingo | Lampstand",
         "isPartOf": { "@id": "https://jorgecesar7.github.io/#website" },
         "about": { "@id": "https://jorgecesar7.github.io/google-maps/#service" },
         "inLanguage": "es-DO"
@@ -66,10 +73,11 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../" aria-label="Lampstand Web Services, inicio"><span class="brand-mark" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v4"/><path d="M12 6c2.5 2 3.5 4.2 3.5 6a3.5 3.5 0 0 1-7 0c0-1.8 1-4 3.5-6Z"/><path d="M8 21h8"/><path d="M12 15.5V21"/></svg></span><span>Lampstand</span></a>
-      <nav class="main-nav" aria-label="Navegación principal">
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
         <a href="../paginas-web/">Páginas web</a>
         <a href="./" aria-current="page">Google Maps</a>
         <a href="../seo-tecnico/">SEO y Google</a>
@@ -77,18 +85,15 @@
         <a href="../contacto/">Contacto</a>
       </nav>
       <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Idioma">
-          <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
+        <a class="lang-link" href="../en/google-maps/" lang="en" hreflang="en">English</a>
         <a class="btn btn-primary btn-sm" href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a class="mobile-wa-btn" href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="page-hero" style="background:var(--bg);border-bottom:1px solid var(--border-strong);">
       <div class="wrap page-hero-grid">
         <div>
@@ -104,7 +109,7 @@
         <div class="hero-visual-card" aria-hidden="true">
           <div class="hero-visual-inner">
             <div class="g-top"><span class="g-dot"></span> Google Maps</div>
-            <div class="cc-ui-title" style="font-size:1.25rem;">Su Negocio RD</div>
+            <div class="cc-ui-title" style="font-size:1.25rem;">Su Negocio (ejemplo)</div>
             <div class="stars" style="margin-bottom:12px;">★★★★★ 4.9 · Abierto ahora</div>
             <div class="cc-ui-chips"><span>Llamar</span><span>Cómo llegar</span><span>Sitio web</span></div>
           </div>
@@ -146,6 +151,24 @@
       </div>
     </section>
 
+    <section class="section" id="no-aparece" style="padding-top:0;">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>¿Por qué mi negocio no aparece en Google Maps?</h2>
+          <p>Su negocio puede no aparecer en Google Maps por una de estas 5 razones:</p>
+          <ol class="plain-steps">
+            <li><strong>El perfil no está verificado.</strong> Google le pide confirmar que el negocio es suyo.</li>
+            <li><strong>El perfil es nuevo.</strong> Según Google, puede tardar hasta 30 días en salir de forma constante.</li>
+            <li><strong>La categoría es equivocada.</strong> Una pizzería que aparece como tienda puede salir menos cuando alguien busca pizza.</li>
+            <li><strong>Hay dos perfiles del mismo local.</strong> Las reseñas se dividen y los clientes se confunden.</li>
+            <li><strong>El cliente está lejos o hay negocios más conocidos cerca.</strong> Google toma en cuenta la distancia, las reseñas y qué tan completa está su información.</li>
+          </ol>
+          <p>Nadie puede pagarle a Google para salir más arriba en los resultados normales del mapa. Lo que sí se puede corregir es la información de su perfil, y eso es lo primero que reviso.</p>
+          <p>Vea el caso de <a class="text-link" href="../trabajos/#local-101">Local 101 Bakery</a>: optimicé su perfil a mediados de noviembre de 2026 y pasó de 55 interacciones ese mes a 96 en lo que va de diciembre.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="section" style="padding-top:0;">
       <div class="wrap">
         <div class="inner-cta-band">
@@ -173,7 +196,6 @@
       <div class="footer-bottom"><span>© 2026 Lampstand Web Services</span><span>Hecho por Jorge Alejandro Cesar</span></div>
     </div>
   </footer>
-  <script src="../js/i18n.js?v=20261226e"></script>
-  <script src="../js/main.js?v=20261226e"></script>
+  <script src="../js/main.js?v=20261229a"></script>
 </body>
 </html>

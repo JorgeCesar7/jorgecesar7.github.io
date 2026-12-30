@@ -1,29 +1,32 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es-DO">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Contacto | Lampstand Web Services (Santo Domingo y Remoto)</title>
-  <meta name="description" content="Contacte a Jorge Alejandro Cesar (Lampstand Web Services) por WhatsApp, correo o LinkedIn para páginas web, Google Maps, SEO o proyectos remotos.">
+  <title>Contacto | Lampstand Web Services</title>
+  <meta name="description" content="Contacte a Jorge Alejandro Cesar (Lampstand Web Services) por WhatsApp, correo o LinkedIn para páginas web, Google Maps o SEO en Santo Domingo y el exterior.">
   <link rel="canonical" href="https://jorgecesar7.github.io/contacto/">
+  <link rel="alternate" hreflang="es-DO" href="https://jorgecesar7.github.io/contacto/">
+  <link rel="alternate" hreflang="en" href="https://jorgecesar7.github.io/en/contact/">
+  <link rel="alternate" hreflang="x-default" href="https://jorgecesar7.github.io/contacto/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Lampstand Web Services">
   <meta property="og:locale" content="es_DO">
-  <meta property="og:title" content="Contacto | Lampstand Web Services (Santo Domingo y Remoto)">
-  <meta property="og:description" content="Escríbame directo por WhatsApp, correo o LinkedIn para páginas web, Google Maps, SEO técnico o colaboraciones remotas.">
+  <meta property="og:title" content="Contacto | Lampstand Web Services">
+  <meta property="og:description" content="Escríbame directo por WhatsApp, correo o LinkedIn para páginas web, Google Maps o SEO técnico.">
   <meta property="og:url" content="https://jorgecesar7.github.io/contacto/">
   <meta property="og:image" content="https://jorgecesar7.github.io/img/og-lampstand.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%230A7B50'/><path d='M16 6c3 3 4.5 5.5 4.5 8a4.5 4.5 0 0 1-9 0c0-2.5 1.5-5 4.5-8zM11 24h10M16 18.5V24' stroke='white' stroke-width='2.2' fill='none' stroke-linecap='round'/></svg>">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="../img/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=20261226y">
+  <link rel="stylesheet" href="../css/styles.css?v=20261229a">
   <script>
-    if (!document.prerendering) {
+    var loadTags = function () {
       var s = document.createElement('script'); s.async = true;
       s.src = 'https://www.googletagmanager.com/gtag/js?id=G-BB15ZYWV15';
       document.head.appendChild(s);
@@ -31,7 +34,11 @@
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date()); gtag('config', 'G-BB15ZYWV15');
       (function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window, document, "clarity", "script", "z00vw6f5f6");
-    }
+    };
+    var whenIdle = function () { (window.requestIdleCallback || setTimeout)(loadTags, { timeout: 2000 }); };
+    var afterLoad = function () { if (document.readyState === 'complete') whenIdle(); else addEventListener('load', whenIdle, { once: true }); };
+    if (document.prerendering) document.addEventListener('prerenderingchange', afterLoad, { once: true });
+    else afterLoad();
   </script>
   <script type="application/ld+json">
   {
@@ -41,7 +48,7 @@
         "@type": "ContactPage",
         "@id": "https://jorgecesar7.github.io/contacto/#webpage",
         "url": "https://jorgecesar7.github.io/contacto/",
-        "name": "Contacto | Lampstand Web Services (Santo Domingo y Remoto)",
+        "name": "Contacto | Lampstand Web Services",
         "description": "Canales directos de contacto para Jorge Alejandro Cesar y Lampstand Web Services: WhatsApp, correo electrónico y LinkedIn.",
         "isPartOf": { "@id": "https://jorgecesar7.github.io/#website" },
         "about": { "@id": "https://jorgecesar7.github.io/#alejandro" },
@@ -60,6 +67,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="../" aria-label="Lampstand Web Services, inicio">
@@ -68,7 +76,7 @@
         </span>
         <span>Lampstand</span>
       </a>
-      <nav class="main-nav" aria-label="Navegación principal">
+      <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
         <a href="../paginas-web/">Páginas web</a>
         <a href="../google-maps/">Google Maps</a>
         <a href="../seo-tecnico/">SEO y Google</a>
@@ -76,18 +84,15 @@
         <a href="./" aria-current="page">Contacto</a>
       </nav>
       <div class="header-actions">
-        <div class="lang-toggle" role="group" aria-label="Idioma">
-          <button type="button" class="lang-btn" data-lang="es" aria-pressed="true">ES</button>
-          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
-        </div>
+        <a class="lang-link" href="../en/contact/" lang="en" hreflang="en">English</a>
         <a class="btn btn-primary btn-sm" href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer">WhatsApp</a>
         <a class="mobile-wa-btn" href="https://wa.me/18295517567" target="_blank" rel="noopener noreferrer" aria-label="Escribir por WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg></a>
-        <button type="button" class="menu-toggle" aria-expanded="false" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+        <button type="button" class="menu-toggle" aria-controls="main-nav" aria-expanded="false" aria-label="Abrir menú"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
       </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
     <section class="cx-hero">
       <div class="wrap cx-hero-grid">
         <div class="cx-identity">
@@ -97,10 +102,10 @@
 
           <p class="cx-status">
             <span class="cx-status-dot" aria-hidden="true"></span>
-            Disponible para proyectos y roles remotos
+            Disponible para nuevos proyectos
           </p>
 
-          <h1>Hablemos sobre su web, SEO o equipo.</h1>
+          <h1>Hablemos sobre su página web o su SEO</h1>
           <p class="cx-lead">
             Soy Jorge Alejandro Cesar. Atiendo negocios en Santo Domingo y colaboro de forma remota en toda República Dominicana y el exterior.
           </p>
@@ -146,7 +151,7 @@
         <div class="cx-form-card">
           <div class="cx-segment" role="group" aria-label="Tipo de consulta">
             <button type="button" class="cx-seg-btn" data-audience="local" aria-pressed="true">Negocio en RD</button>
-            <button type="button" class="cx-seg-btn" data-audience="remote" aria-pressed="false">Empresa / Remoto</button>
+            <button type="button" class="cx-seg-btn" data-audience="remote" aria-pressed="false">Empresa o exterior</button>
           </div>
 
           <p class="cx-form-prompt" id="cx-form-prompt">
@@ -177,8 +182,8 @@
             <button type="submit" class="btn btn-primary cx-submit">Enviar mensaje por WhatsApp</button>
 
             <p class="cx-form-foot">
-              No guarda datos en servidores. ¿Prefiere enviar un brief por correo?
-              <a href="mailto:jorgecesarrevette@gmail.com">Escríbame aquí</a>.
+              Este formulario no guarda sus datos. ¿Prefiere escribirme por correo?
+              <a href="mailto:jorgecesarrevette@gmail.com">Use este enlace</a>.
             </p>
           </form>
 
@@ -201,14 +206,14 @@
               <span class="cx-step-num" aria-hidden="true">01</span>
               <div>
                 <h3>Leo su mensaje yo mismo</h3>
-                <p>Sin filtros ni vendedores. Reviso su negocio, enlace o la vacante que me comparta directamente.</p>
+                <p>Reviso su negocio o el enlace que me comparta.</p>
               </div>
             </li>
             <li class="cx-step">
               <span class="cx-step-num" aria-hidden="true">02</span>
               <div>
                 <h3>Le respondo con un punto de vista claro</h3>
-                <p>Le digo qué priorizaría primero en su web, Google Maps o SEO técnico, o si hacemos una llamada breve.</p>
+                <p>Le digo qué atendería primero en su web, Google Maps o SEO técnico y, si hace falta, coordinamos una llamada breve.</p>
               </div>
             </li>
             <li class="cx-step">
@@ -232,6 +237,7 @@
           </div>
           <p class="cx-map-caption">
             Atención por cita en Santo Domingo. Servicio remoto para toda República Dominicana y clientes internacionales.
+            <a href="https://www.google.com/maps?cid=4128158167566416092" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">Ver Lampstand en Google Maps</a>
           </p>
         </div>
       </div>
@@ -250,7 +256,7 @@
           </details>
           <details class="cx-faq-item">
             <summary>¿Trabaja en inglés y con clientes fuera de RD?</summary>
-            <p>Sí. Atiendo proyectos y colaboraciones remotas en español e inglés para clientes, agencias y equipos fuera de República Dominicana.</p>
+            <p>Sí. Hago proyectos a distancia, en español e inglés, para empresas y agencias fuera de República Dominicana.</p>
           </details>
         </div>
       </div>
@@ -271,7 +277,6 @@
       <div class="footer-bottom"><span>© 2026 Lampstand Web Services</span><span>Hecho por Jorge Alejandro Cesar</span></div>
     </div>
   </footer>
-  <script src="../js/i18n.js?v=20261226e"></script>
-  <script src="../js/main.js?v=20261226e"></script>
+  <script src="../js/main.js?v=20261229a"></script>
 </body>
 </html>
